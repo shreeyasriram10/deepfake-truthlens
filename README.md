@@ -66,7 +66,7 @@ deepfake-truthlens/
 git clone https://github.com/shreeyasriram10/deepfake-truthlens.git
 ```
 
-### Navigate to the Project
+### Navigate to the Projects
 
 ```bash
 cd deepfake-truthlens
