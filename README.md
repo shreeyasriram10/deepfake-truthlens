@@ -111,4 +111,4 @@ Built by [Shreeya S](https://github.com/shreeyasriram10). The project was scaffo
 
 ## License
 
-License: not yet specified.
+License: [MIT](LICENSE).
