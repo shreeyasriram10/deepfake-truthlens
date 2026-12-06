@@ -13,7 +13,7 @@ const endpoints = [
   { method: 'GET', path: '/v1/threats', desc: 'Fetch recent global deepfake incidents' },
 ];
 
-const codeExample = `curl -X POST https://api.truthlens.ai/v1/analyze/image \\
+const codeExample = `curl -X POST https://api.example.com/v1/analyze/image \\
   -H "Authorization: Bearer tl_live_..." \\
   -H "Content-Type: multipart/form-data" \\
   -F "file=@sample.jpg"`;
@@ -73,9 +73,9 @@ export function ApiPage() {
       <Aurora />
       <div className="relative mx-auto max-w-7xl px-6 pb-20">
         <SectionHeading
-          eyebrow="Developer API"
+          eyebrow="API design (planned)"
           title={<>Build with <span className="text-gradient">TruthLens</span></>}
-          description="RESTful API with streaming results, webhook callbacks, and SDKs for every major language."
+          description="A planned REST API design — not live yet. The endpoints and examples below show the intended request and response shape."
         />
 
         {/* Authentication */}

@@ -89,11 +89,11 @@ export const aiModels: AIModel[] = [
 ];
 
 export const stats = [
-  { value: 99.7, suffix: '%', decimals: 1, label: 'Detection Accuracy' },
-  { value: 12, suffix: 'M', decimals: 0, label: 'Images Tested' },
-  { value: 3.8, suffix: 'M', decimals: 1, label: 'Videos Analyzed' },
-  { value: 900, suffix: 'K', decimals: 0, label: 'Audio Samples' },
-  { value: 1.4, suffix: 's', decimals: 1, label: 'Avg. Detection Time' },
+  { value: 8, suffix: '', decimals: 0, label: 'Detector families explained' },
+  { value: 8, suffix: '', decimals: 0, label: 'Signals in the sample report' },
+  { value: 6, suffix: '', decimals: 0, label: 'Illustrative scenarios' },
+  { value: 4, suffix: '', decimals: 0, label: 'App pages' },
+  { value: 100, suffix: '%', decimals: 0, label: 'Runs in your browser' },
 ];
 
 export const navLinks = [
@@ -101,7 +101,7 @@ export const navLinks = [
   { label: 'Analyze', href: '/#analyze' },
   { label: 'Results', href: '/results' },
   { label: 'Threat Map', href: '/#cyber' },
-  { label: 'Case Studies', href: '/#case-studies' },
+  { label: 'Scenarios', href: '/#case-studies' },
   { label: 'API', href: '/api' },
   { label: 'About AI', href: '/about' },
 ];

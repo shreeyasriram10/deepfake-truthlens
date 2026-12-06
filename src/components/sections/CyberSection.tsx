@@ -13,9 +13,9 @@ const incidents = [
 ];
 
 const threatStats = [
-  { icon: TrendingUp, label: 'Deepfake incidents (2025)', value: 184, suffix: 'K', decimals: 0 },
-  { icon: AlertTriangle, label: 'Avg. growth rate', value: 340, suffix: '%', decimals: 0 },
-  { icon: Activity, label: 'Live detections / min', value: 12, suffix: 'K', decimals: 0 },
+  { icon: TrendingUp, label: 'Sample incidents', value: 184, suffix: 'K', decimals: 0 },
+  { icon: AlertTriangle, label: 'Sample growth rate', value: 340, suffix: '%', decimals: 0 },
+  { icon: Activity, label: 'Sample detections / min', value: 12, suffix: 'K', decimals: 0 },
 ];
 
 export function CyberSection() {
@@ -32,7 +32,7 @@ export function CyberSection() {
         <SectionHeading
           eyebrow="Threat Intelligence"
           title={<>The global <span className="text-gradient">deepfake threat map</span></>}
-          description="Live monitoring of AI-generated media attacks worldwide. Every dot is a verified incident."
+          description="An illustrative threat map built on sample data — a concept for how live monitoring could look."
         />
 
         <div className="mt-16 grid gap-6 lg:grid-cols-3">
@@ -41,7 +41,7 @@ export function CyberSection() {
             <div className="relative overflow-hidden rounded-3xl glass p-8">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Globe className="h-4 w-4 text-cyan-glow" />
-                <span className="font-mono uppercase tracking-wider">Live Threat Map</span>
+                <span className="font-mono uppercase tracking-wider">Sample Threat Map</span>
                 <span className="ml-auto flex items-center gap-1.5 text-xs">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" /> Streaming
                 </span>

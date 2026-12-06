@@ -9,9 +9,9 @@ export function CaseStudies() {
     <section id="case-studies" className="relative overflow-hidden py-28">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
-          eyebrow="Case Studies"
-          title={<>Real attacks. <span className="text-gradient">Real detections.</span></>}
-          description="A look at how TruthLens AI caught deepfakes that nearly caused real-world harm."
+          eyebrow="Example scenarios"
+          title={<>The threats <span className="text-gradient">TruthLens is designed for</span></>}
+          description="Illustrative scenarios with sample figures — not real detections by this prototype."
         />
 
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

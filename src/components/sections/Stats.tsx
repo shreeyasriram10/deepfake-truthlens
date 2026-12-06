@@ -30,6 +30,9 @@ export function Stats() {
             </motion.div>
           ))}
         </div>
+        <p className="mt-8 text-center text-xs text-muted-foreground">
+          TruthLens is a front-end prototype — analysis results shown in this demo are simulated, not produced by a trained model.
+        </p>
       </div>
     </section>
   );
