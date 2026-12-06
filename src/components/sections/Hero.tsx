@@ -81,7 +81,7 @@ export function Hero() {
             <Play className="h-4 w-4" /> Watch Demo
           </GlowButton>
           <a
-            href="https://github.com"
+            href="https://github.com/shreeyasriram10/deepfake-truthlens"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
