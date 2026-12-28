@@ -19,7 +19,7 @@
 | 6 | Metadata inspector | Working | Result page | In browser | exifr | U, B, L pass | None | Images only |
 | 7 | C2PA Content Credentials | Working | `/provenance`, result page | In browser | c2pa-web | U, B pass with official signed, tampered and unsigned files | None | No public trust list yet, so genuine signers show as "not confirmed". No WebM or Ogg |
 | 8 | Video frames, timeline, outliers | Working | Result page | In browser | None | B, L pass | None | Up to 24 frames |
-| 9 | AI-generated video detection | Partial | Result page | In browser | Detectra v3 on 8 frames | L: two Sora clips scored 5% and 16%, both missed | None | A low score is reported as inconclusive |
+| 9 | AI-generated video detection | Partial | Result page | In browser | Detectra v3 on 8 frames | L: two Sora clips scored 5% and 16%. Both now give inconclusive instead of being cleared | None | A low score is reported as inconclusive |
 | 10 | Lip-sync and audio-video sync | None | Stated as unavailable | None | None | Not applicable | None | Needs a model |
 | 11 | Waveform, spectrogram, segments | Working | Result page | In browser | None | U, B pass. Found a planted 2 s splice at the right time | None | Music and scene changes also stand out |
 | 12 | Synthetic voice detection | Partial | Result page | In browser | Voice Deepfake Guard Tiny | L: caught 2 older synthesizers, 0 of 10 real voices flagged, missed ElevenLabs v3 and Kokoro | None | English only. A low score is reported as inconclusive |
@@ -49,9 +49,9 @@
 | 36 | Notifications | Working | Bell menu | IndexedDB | None | B pass | None | In-app only, no email |
 | 37 | Search and command palette | Working | Ctrl or Cmd + K | IndexedDB | None | B pass | None | |
 | 38 | Learning centre and quizzes | Working | `/learn` | IndexedDB | None | U, B pass | None | 7 lessons, no certificates |
-| 39 | Model lab: accuracy and stability | Partial | `/lab` | In browser | Detectra v3 | U for the maths. The page has not been run end to end | None | Images only |
+| 39 | Model lab: accuracy and stability | Working | `/lab` | In browser | Detectra v3 | U, L pass | None | Images only |
 | 40 | Browser extension | None | None | None | None | Not applicable | None | |
-| 41 | Privacy controls: consent, retention, export, delete | Working | `/account` | IndexedDB | None | B pass, except automatic retention, which has no test | None | |
+| 41 | Privacy controls: consent, retention, export, delete | Working | `/account` | IndexedDB | None | B pass. Automatic deletion L pass | None | |
 | 42 | Security headers and rate limits | Working | All pages | `vercel.json`, `api/` | None | U, L pass | None | Limits are per server instance |
 | 43 | Works without WebGL, direct links, 404 page | Working | All pages | `vercel.json` | None | B, L pass | None | |
 | 44 | Mobile, tablet and desktop layout | Working | All pages | None | None | B: 22 routes at 3 widths, no overflow | None | Not tested on a physical phone |

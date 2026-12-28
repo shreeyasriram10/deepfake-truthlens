@@ -11,8 +11,8 @@ const TOPICS: Record<string, string> = {
 const unxml = (s = '') => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const httpUrl = (u: unknown) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null);
 
-async function get(url: string) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(9_000), headers: { 'user-agent': 'TruthLensAI/2.0 (+https://github.com/shreeyasriram10/deepfake-truthlens)' } });
+async function get(url: string, ms = 7_000) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(ms), headers: { 'user-agent': 'TruthLensAI/2.0 (+https://github.com/shreeyasriram10/deepfake-truthlens)' } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.text();
 }
@@ -55,7 +55,7 @@ export function parseHn(text: string): ReturnType<typeof parseGdelt> {
 
 async function getNews(topic: string, gdelt: string) {
   try {
-    return { via: 'GDELT', items: parseGdelt(await get(gdelt)) };
+    return { via: 'GDELT', items: parseGdelt(await get(gdelt, 4_000)) };
   } catch (first) {
     const since = Math.floor(Date.now() / 1000) - 30 * 86400;
     try {
