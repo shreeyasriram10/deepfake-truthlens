@@ -30,24 +30,22 @@ function ParticleField({ count = 2000 }: { count?: number }) {
     <Points ref={ref} positions={positions} stride={3} frustumCulled={false}>
       <PointMaterial
         transparent
-        color="#0B7DB8"
-        size={0.025}
+        color="#1F4FD8"
+        size={0.07}
         sizeAttenuation
         depthWrite={false}
-        opacity={0.6}
+        opacity={0.9}
       />
     </Points>
   );
 }
 
-export function ParticleField3D({ className, count }: { className?: string; count?: number }) {
+export function ParticleField3D() {
   return (
-    <div className={className}>
-      <Canvas camera={{ position: [0, 0, 6], fov: 60 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
-        <Suspense fallback={null}>
-          <ParticleField count={count} />
-        </Suspense>
-      </Canvas>
-    </div>
+    <Canvas camera={{ position: [0, 0, 6], fov: 60 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+      <Suspense fallback={null}>
+        <ParticleField />
+      </Suspense>
+    </Canvas>
   );
 }
