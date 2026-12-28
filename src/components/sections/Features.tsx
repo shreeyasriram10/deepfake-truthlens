@@ -3,15 +3,13 @@ import { TiltCard } from '@/components/common/TiltCard';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { Link } from 'react-router-dom';
 import { features } from '@/lib/data';
-import { Aurora } from '@/components/common/Aurora';
 
 export function Features() {
   return (
-    <section id="features" className="relative overflow-hidden py-28">
-      <Aurora variant="warm" />
+    <section id="features" className="relative overflow-hidden border-y bg-card py-28">
       <div className="relative mx-auto max-w-7xl px-6">
         <SectionHeading
-          title={<>Everything you need to <span className="text-gradient">verify the truth</span></>}
+          title={<>Everything you need to <span className="text-brand">verify the truth</span></>}
           description="Every tool below runs on the file you give it. Nothing on the results page is sample data."
         />
 
@@ -24,10 +22,10 @@ export function Features() {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, delay: (i % 3) * 0.1 }}
             >
-              <TiltCard className="h-full rounded-2xl glass p-6 transition-colors hover:bg-white/[0.06]">
+              <TiltCard className="h-full rounded-2xl surface p-6 transition-colors hover:border-brand-line">
                 <div style={{ transform: 'translateZ(40px)' }}>
-                  <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${feature.accent} shadow-lg`}>
-                    <feature.icon className="h-6 w-6 text-white" />
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                    <feature.icon className="h-6 w-6" />
                   </div>
                   <h3 className="font-display text-lg font-semibold">
                     <Link to={feature.to} className="after:absolute after:inset-0">{feature.title}</Link>

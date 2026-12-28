@@ -89,8 +89,8 @@ export function ResultsPage() {
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(p * PER, p * PER + PER).map((a) => (
               <li key={a.id}>
-                <Link to={`/results/${a.id}`} className="glass flex h-full gap-4 rounded-2xl p-4 transition-colors hover:border-cyan-glow/40">
-                  {a.thumb ? <img src={a.thumb} alt="" className="h-20 w-20 shrink-0 rounded-lg object-cover" /> : <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-white/5 text-xs text-muted-foreground">{a.kind}</span>}
+                <Link to={`/results/${a.id}`} className="surface flex h-full gap-4 rounded-2xl p-4 transition-colors hover:border-brand">
+                  {a.thumb ? <img src={a.thumb} alt="" className="h-20 w-20 shrink-0 rounded-lg object-cover" /> : <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-secondary text-xs text-muted-foreground">{a.kind}</span>}
                   <span className="min-w-0 space-y-1.5">
                     <span className="block truncate font-medium">{a.file.name}</span>
                     <ResultPill value={a.classification} />

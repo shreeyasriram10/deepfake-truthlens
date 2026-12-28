@@ -15,7 +15,7 @@ export function TryIt() {
   return (
     <section id="analyze" className="relative py-24">
       <div className="mx-auto max-w-5xl px-6">
-        <SectionHeading title={<>Drop in a file. <span className="text-gradient">See the evidence.</span></>} description="Your media stays on your device. TruthLens downloads the detectors to your browser instead of uploading your file." />
+        <SectionHeading title={<>Drop in a file. <span className="text-brand">See the evidence.</span></>} description="Your media stays on your device. TruthLens downloads the detectors to your browser instead of uploading your file." />
         <div className="mt-12">
           <DropZone
             multiple
@@ -29,7 +29,7 @@ export function TryIt() {
         </div>
         <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(([t, d], i) => (
-            <li key={t} className="border-t border-cyan-glow/30 pt-4">
+            <li key={t} className="border-t border-brand-line pt-4">
               <span className="font-display font-semibold">
                 {i + 1}. {t}
               </span>

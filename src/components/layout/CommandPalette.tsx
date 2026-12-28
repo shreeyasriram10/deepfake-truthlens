@@ -8,7 +8,7 @@ import { SHORT_LABEL } from '@/components/common/ui';
 
 export const openPalette = () => dispatchEvent(new Event('open-palette'));
 const pages = [...new Map([...navLinks, ...footerLinks.flatMap((f) => f.links)].map((l) => [l.href, l])).values()];
-const item = 'flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm data-[selected=true]:bg-cyan-glow/15';
+const item = 'flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm data-[selected=true]:bg-brand-soft';
 const group = '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-muted-foreground';
 
 export function CommandPalette() {
@@ -35,8 +35,8 @@ export function CommandPalette() {
     go(href);
   };
   return (
-    <Command.Dialog open={open} onOpenChange={setOpen} label="Search TruthLens" overlayClassName="fixed inset-0 z-[110] bg-black/70" contentClassName="glass-strong fixed left-1/2 top-[12vh] z-[120] w-[min(92vw,640px)] -translate-x-1/2 overflow-hidden rounded-2xl shadow-2xl">
-      <Command.Input placeholder="Search files, hashes, cases, lessons and pages" className="w-full border-b border-white/10 bg-transparent px-5 py-4 text-base outline-none placeholder:text-muted-foreground" />
+    <Command.Dialog open={open} onOpenChange={setOpen} label="Search TruthLens" overlayClassName="fixed inset-0 z-[110] bg-foreground/40" contentClassName="surface-raised fixed left-1/2 top-[12vh] z-[120] w-[min(92vw,640px)] -translate-x-1/2 overflow-hidden rounded-2xl shadow-2xl">
+      <Command.Input placeholder="Search files, hashes, cases, lessons and pages" className="w-full border-b border-border bg-transparent px-5 py-4 text-base outline-none placeholder:text-muted-foreground" />
       <Command.List data-lenis-prevent className="max-h-[56vh] overflow-y-auto p-2">
         <Command.Empty className="px-3 py-8 text-center text-sm text-muted-foreground">Nothing matches that search.</Command.Empty>
         {!!data?.analyses.length && (

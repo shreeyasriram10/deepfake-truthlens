@@ -18,15 +18,15 @@ export function VideoTimeline({ a, url }: { a: Analysis; url: string | null }) {
       <div className="flex h-20 items-end gap-1" aria-hidden>
         {a.timeline.map((t, i) => (
           <button key={i} type="button" tabIndex={-1} onClick={() => go(i)} className="flex h-full min-w-0 flex-1 items-end">
-            <span className={cn('w-full rounded-t', t.outlier ? 'bg-amber-300' : i === sel ? 'bg-cyan-neon' : 'bg-cyan-glow/40')} style={{ height: `${Math.max(3, ((t.diff ?? 0) / max) * 100)}%` }} />
+            <span className={cn('w-full rounded-t', t.outlier ? 'bg-unsure-mark' : i === sel ? 'bg-brand' : 'bg-brand/35')} style={{ height: `${Math.max(3, ((t.diff ?? 0) / max) * 100)}%` }} />
           </button>
         ))}
       </div>
       <p className="mt-2 text-xs text-muted-foreground">Bar height shows how much each frame changed from the one before. Amber frames stand out from the rest.</p>
       <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
         {a.timeline.map((t, i) => (
-          <button key={i} type="button" onClick={() => go(i)} aria-label={`Frame at ${t.t.toFixed(1)} seconds`} aria-pressed={sel === i} className={cn('w-28 shrink-0 overflow-hidden rounded-lg border-2 text-left', sel === i ? 'border-cyan-neon' : t.outlier ? 'border-amber-300/60' : 'border-white/10')}>
-            {t.thumb ? <img src={t.thumb} alt="" className="aspect-video w-full object-cover" /> : <div className="aspect-video bg-white/5" />}
+          <button key={i} type="button" onClick={() => go(i)} aria-label={`Frame at ${t.t.toFixed(1)} seconds`} aria-pressed={sel === i} className={cn('w-28 shrink-0 overflow-hidden rounded-lg border-2 text-left', sel === i ? 'border-brand' : t.outlier ? 'border-unsure-mark' : 'border-border')}>
+            {t.thumb ? <img src={t.thumb} alt="" className="aspect-video w-full object-cover" /> : <div className="aspect-video bg-secondary" />}
             <span className="flex justify-between px-1.5 py-1 text-xs text-muted-foreground">
               {clock(t.t)}
               {t.modelScore !== undefined && <span>{Math.round(t.modelScore * 100)}%</span>}
@@ -62,9 +62,9 @@ export function AudioView({ a, url }: { a: Analysis; url: string | null }) {
     <Panel title="Sound">
       {url && a.kind === 'audio' && <audio src={url} controls className="mb-4 w-full" />}
       <div className="relative">
-        <svg viewBox={`0 0 ${w.length || 1} 100`} preserveAspectRatio="none" className="h-24 w-full rounded-t-xl bg-black/40" role="img" aria-label="Waveform">
-          {a.segments.map((s, i) => s.outlier && <rect key={i} x={(s.start / total) * w.length} width={((s.end - s.start) / total) * w.length} y={0} height={100} fill="rgba(251,191,36,.25)" />)}
-          <path d={w.map((v, i) => `M${i + 0.5} ${50 - v * 48}V${50 + v * 48}`).join('')} stroke="#38BDF8" strokeWidth={0.7} />
+        <svg viewBox={`0 0 ${w.length || 1} 100`} preserveAspectRatio="none" className="h-24 w-full rounded-t-xl bg-secondary" role="img" aria-label="Waveform">
+          {a.segments.map((s, i) => s.outlier && <rect key={i} x={(s.start / total) * w.length} width={((s.end - s.start) / total) * w.length} y={0} height={100} fill="rgba(217,138,4,.28)" />)}
+          <path d={w.map((v, i) => `M${i + 0.5} ${50 - v * 48}V${50 + v * 48}`).join('')} stroke="#1F4FD8" strokeWidth={0.7} />
         </svg>
         {spec && <img src={spec.dataUrl} alt="Spectrogram" className="h-52 w-full rounded-b-xl" />}
       </div>
@@ -81,7 +81,7 @@ export function AudioView({ a, url }: { a: Analysis; url: string | null }) {
             </thead>
             <tbody>
               {odd.map((s) => (
-                <tr key={s.start} className="border-t border-white/10">
+                <tr key={s.start} className="border-t border-border">
                   <td className="py-2 tabular-nums">
                     {clock(s.start)} to {clock(s.end)}
                   </td>

@@ -19,26 +19,26 @@ function HoloFace() {
       {/* Outer wireframe face shell */}
       <mesh scale={[1, 1.25, 1]}>
         <sphereGeometry args={[1.3, 16, 16]} />
-        <meshBasicMaterial color="#00E5FF" wireframe transparent opacity={0.3} />
+        <meshBasicMaterial color="#1F4FD8" wireframe transparent opacity={0.3} />
       </mesh>
       {/* Inner skull core */}
       <mesh scale={[0.95, 1.1, 1]}>
         <sphereGeometry args={[1.1, 12, 12]} />
-        <meshBasicMaterial color="#8B5CF6" wireframe transparent opacity={0.15} />
+        <meshBasicMaterial color="#5B7FD9" wireframe transparent opacity={0.15} />
       </mesh>
       {/* Scan ring */}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[1.5, 0.01, 8, 64]} />
-        <meshBasicMaterial color="#38BDF8" transparent opacity={0.6} />
+        <meshBasicMaterial color="#0B7DB8" transparent opacity={0.6} />
       </mesh>
       {/* Eye sockets */}
       <mesh position={[-0.4, 0.3, 1]}>
         <sphereGeometry args={[0.12, 12, 12]} />
-        <meshBasicMaterial color="#00E5FF" />
+        <meshBasicMaterial color="#1F4FD8" />
       </mesh>
       <mesh position={[0.4, 0.3, 1]}>
         <sphereGeometry args={[0.12, 12, 12]} />
-        <meshBasicMaterial color="#00E5FF" />
+        <meshBasicMaterial color="#1F4FD8" />
       </mesh>
     </group>
   );

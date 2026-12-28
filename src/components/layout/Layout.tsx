@@ -2,7 +2,6 @@ import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { MotionConfig } from 'framer-motion';
-import { CustomCursor } from '@/components/common/CustomCursor';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { GlowButton } from '@/components/common/GlowButton';
 import { ScrollProgress } from '@/components/common/ScrollProgress';
@@ -23,8 +22,8 @@ const Crash = () => (
 );
 
 const Loading = () => (
-  <div role="status" className="flex min-h-screen items-center justify-center bg-ink-950">
-    <div className="h-8 w-8 animate-spin rounded-full border-2 border-cyan-glow/30 border-t-cyan-neon" />
+  <div role="status" className="flex min-h-screen items-center justify-center bg-background">
+    <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-line border-t-brand" />
     <span className="sr-only">Loading</span>
   </div>
 );
@@ -51,11 +50,10 @@ export function Layout() {
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScroll>
-        <a href="#main" className="sr-only z-[200] rounded-lg bg-cyan-neon px-4 py-2 font-medium text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        <a href="#main" className="sr-only z-[200] rounded-lg bg-brand px-4 py-2 font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
         <ScrollProgress />
-        <CustomCursor />
         <Navbar />
         <main id="main" tabIndex={-1} className="outline-none">
           <ErrorBoundary key={pathname} fallback={<Crash />}>
@@ -66,7 +64,7 @@ export function Layout() {
         </main>
         <Footer />
         <CommandPalette />
-        <Toaster theme="dark" position="bottom-right" toastOptions={{ className: 'glass-strong' }} />
+        <Toaster theme="light" position="bottom-right" toastOptions={{ className: 'surface-raised' }} />
       </SmoothScroll>
     </MotionConfig>
   );

@@ -6,7 +6,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed left-0 top-0 z-[100] h-0.5 w-full origin-left bg-gradient-to-r from-cyan-neon via-cyan-glow to-violet-glow"
+      className="fixed left-0 top-0 z-[100] h-0.5 w-full origin-left bg-brand"
     />
   );
 }

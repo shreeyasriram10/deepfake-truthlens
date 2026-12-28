@@ -49,7 +49,7 @@ function SignIn() {
           {busy ? 'Please wait' : label}
         </GlowButton>
       </form>
-      <div className="mt-4 flex flex-wrap gap-4 text-sm text-cyan-glow">
+      <div className="mt-4 flex flex-wrap gap-4 text-sm text-brand">
         {(['in', 'up', 'reset'] as Mode[])
           .filter((m) => m !== mode)
           .map((m) => (
@@ -127,7 +127,7 @@ export function AccountPage() {
   const [confirm, setConfirm] = useState(false);
   const toggle = (k: 'runModels' | 'keepOriginals' | 'highContrast', title: string, text: string) => (
     <label className="flex items-start gap-3 text-sm">
-      <input type="checkbox" className="mt-1 accent-cyan-400" checked={s?.[k] ?? false} onChange={(e) => store.saveSettings({ [k]: e.target.checked })} />
+      <input type="checkbox" className="mt-1 accent-brand" checked={s?.[k] ?? false} onChange={(e) => store.saveSettings({ [k]: e.target.checked })} />
       <span>
         {title}
         <span className="block text-muted-foreground">{text}</span>

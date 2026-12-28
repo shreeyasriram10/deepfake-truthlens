@@ -7,7 +7,7 @@ function Doc({ title, sections }: { title: string; sections: [string, string][] 
         {sections.map(([h, p]) => (
           <section key={h}>
             <h2 className="font-display text-xl font-semibold">{h}</h2>
-            <p className="mt-2 leading-relaxed text-slate-300">{p}</p>
+            <p className="mt-2 leading-relaxed text-foreground/85">{p}</p>
           </section>
         ))}
       </div>

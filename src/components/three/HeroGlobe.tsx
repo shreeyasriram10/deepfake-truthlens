@@ -52,29 +52,29 @@ function NetworkGlobe() {
       {/* Wireframe globe */}
       <mesh ref={sphereRef}>
         <sphereGeometry args={[1.6, 32, 32]} />
-        <meshBasicMaterial color="#38BDF8" wireframe transparent opacity={0.18} />
+        <meshBasicMaterial color="#0B7DB8" wireframe transparent opacity={0.18} />
       </mesh>
       {/* Inner solid glow sphere */}
       <mesh>
         <sphereGeometry args={[1.55, 32, 32]} />
-        <meshBasicMaterial color="#0F172A" transparent opacity={0.85} />
+        <meshBasicMaterial color="#F1F5FE" transparent opacity={0.9} />
       </mesh>
       {/* Network connection lines */}
       {connections.map((pair, i) => (
         <Line
           key={i}
           points={pair}
-          color="#00E5FF"
+          color="#1F4FD8"
           lineWidth={1}
           transparent
-          opacity={0.4}
+          opacity={0.22}
         />
       ))}
       {/* Orbiting particles */}
       <Points positions={particlePositions} stride={3} frustumCulled={false}>
         <PointMaterial
           transparent
-          color="#8B5CF6"
+          color="#5B7FD9"
           size={0.03}
           sizeAttenuation
           depthWrite={false}

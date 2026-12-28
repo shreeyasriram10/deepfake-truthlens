@@ -4,26 +4,17 @@ import { Link } from 'react-router-dom';
 import { Scene } from '@/components/three/Scene';
 import { GlowButton } from '@/components/common/GlowButton';
 import { ScrollIndicator } from '@/components/common/ScrollIndicator';
-import { Aurora } from '@/components/common/Aurora';
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-ink-950 noise">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background">
       {/* 3D globe background */}
       <div className="absolute inset-0 z-0 opacity-70">
         <Scene name="globe" />
       </div>
 
-      {/* Aurora overlay */}
-      <Aurora className="z-[1]" />
-
-      {/* Scan line */}
-      <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
-        <div className="absolute left-0 h-px w-full bg-gradient-to-r from-transparent via-cyan-neon/40 to-transparent animate-scan" />
-      </div>
-
-      {/* Vignette */}
-      <div className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(5,8,22,0.7)_100%)]" />
+      {/* Lifts the text off the globe */}
+      <div className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,rgba(246,248,252,0.88)_20%,rgba(246,248,252,0.35)_60%,transparent)]" />
 
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
@@ -35,7 +26,7 @@ export function Hero() {
         >
           Detect Deepfakes
           <br />
-          <span className="text-gradient-warm">Before They Fool</span>
+          <span className="text-brand">Before They Fool</span>
           <br />
           the World
         </motion.h1>

@@ -37,11 +37,11 @@ function Endpoint({ e }: { e: (typeof endpoints)[number] }) {
   return (
     <Panel>
       <h2 className="break-all font-mono text-sm">
-        <span className="mr-2 font-semibold text-cyan-glow">{e.method}</span>
+        <span className="mr-2 font-semibold text-brand">{e.method}</span>
         {e.path}
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">{e.desc}</p>
-      <pre data-lenis-prevent className="mt-4 overflow-x-auto rounded-xl bg-black/50 p-4 text-xs leading-relaxed">
+      <pre tabIndex={0} data-lenis-prevent className="mt-4 overflow-x-auto rounded-xl bg-secondary p-4 text-xs leading-relaxed">
         <code>{curl}</code>
       </pre>
       <div className="mt-3 flex gap-2">
@@ -53,7 +53,7 @@ function Endpoint({ e }: { e: (typeof endpoints)[number] }) {
         </GlowButton>
       </div>
       {out && (
-        <pre data-lenis-prevent aria-live="polite" className="mt-4 max-h-80 overflow-auto rounded-xl bg-black/50 p-4 text-xs leading-relaxed">
+        <pre tabIndex={0} data-lenis-prevent aria-live="polite" className="mt-4 max-h-80 overflow-auto rounded-xl bg-secondary p-4 text-xs leading-relaxed">
           <code>{out}</code>
         </pre>
       )}

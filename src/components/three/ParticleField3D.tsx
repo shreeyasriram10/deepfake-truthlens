@@ -30,7 +30,7 @@ function ParticleField({ count = 2000 }: { count?: number }) {
     <Points ref={ref} positions={positions} stride={3} frustumCulled={false}>
       <PointMaterial
         transparent
-        color="#38BDF8"
+        color="#0B7DB8"
         size={0.025}
         sizeAttenuation
         depthWrite={false}

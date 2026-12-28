@@ -3,16 +3,14 @@ import { Link } from 'react-router-dom';
 import { CircleCheck, CircleHelp, CircleSlash, TriangleAlert } from 'lucide-react';
 import { CLASSIFICATION_LABEL, type Classification } from '@/lib/forensics/types';
 import { cn } from '@/lib/utils';
-import { Aurora } from './Aurora';
 
 export function Page({ title, intro, actions, back, children, narrow }: { title: ReactNode; intro?: ReactNode; actions?: ReactNode; back?: { to: string; label: string }; children: ReactNode; narrow?: boolean }) {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-ink-950 pb-24 pt-28">
-      <Aurora />
+    <div className="relative min-h-screen overflow-hidden bg-background pb-24 pt-28">
       <div className={cn('relative mx-auto px-4 sm:px-6', narrow ? 'max-w-3xl' : 'max-w-7xl')}>
         {back && (
           <nav aria-label="Breadcrumb" className="mb-4 text-sm">
-            <Link to={back.to} className="text-muted-foreground hover:text-cyan-glow">
+            <Link to={back.to} className="text-muted-foreground hover:text-brand">
               {back.label}
             </Link>
             <span className="px-2 text-muted-foreground/50">/</span>
@@ -33,7 +31,7 @@ export function Page({ title, intro, actions, back, children, narrow }: { title:
 
 export function Panel({ title, aside, children, className }: { title?: ReactNode; aside?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cn('glass min-w-0 rounded-2xl p-5 sm:p-6', className)}>
+    <section className={cn('surface min-w-0 rounded-2xl p-5 sm:p-6', className)}>
       {(title || aside) && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           {title && <h2 className="font-display text-lg font-semibold">{title}</h2>}
@@ -46,10 +44,10 @@ export function Panel({ title, aside, children, className }: { title?: ReactNode
 }
 
 export const TONE: Record<Classification, { text: string; bg: string; hex: string; Icon: typeof CircleCheck }> = {
-  potentially_manipulated: { text: 'text-red-300', bg: 'bg-red-500/10 border-red-400/30', hex: '#f87171', Icon: TriangleAlert },
-  no_manipulation_detected: { text: 'text-emerald-300', bg: 'bg-emerald-500/10 border-emerald-400/30', hex: '#34d399', Icon: CircleCheck },
-  inconclusive: { text: 'text-amber-300', bg: 'bg-amber-400/10 border-amber-300/30', hex: '#fbbf24', Icon: CircleHelp },
-  unavailable: { text: 'text-slate-300', bg: 'bg-slate-500/10 border-slate-400/30', hex: '#94a3b8', Icon: CircleSlash },
+  potentially_manipulated: { text: 'text-fake', bg: 'bg-fake-soft border-fake-line', hex: '#D92D20', Icon: TriangleAlert },
+  no_manipulation_detected: { text: 'text-real', bg: 'bg-real-soft border-real-line', hex: '#12956A', Icon: CircleCheck },
+  inconclusive: { text: 'text-unsure', bg: 'bg-unsure-soft border-unsure-line', hex: '#D98A04', Icon: CircleHelp },
+  unavailable: { text: 'text-na', bg: 'bg-na-soft border-na-line', hex: '#8A96A8', Icon: CircleSlash },
 };
 
 export const SHORT_LABEL: Record<Classification, string> = { ...CLASSIFICATION_LABEL, no_manipulation_detected: 'Nothing detected', unavailable: 'Unavailable' };
@@ -65,7 +63,7 @@ export function ResultPill({ value }: { value: Classification }) {
 
 export function Empty({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="glass rounded-2xl px-6 py-14 text-center">
+    <div className="surface rounded-2xl px-6 py-14 text-center">
       <p className="font-display text-xl font-semibold">{title}</p>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">{children}</p>
       {action && <div className="mt-6 flex justify-center">{action}</div>}
@@ -74,7 +72,7 @@ export function Empty({ title, children, action }: { title: string; children: Re
 }
 
 export function Notice({ tone = 'info', children, className }: { tone?: 'info' | 'warn' | 'error'; children: ReactNode; className?: string }) {
-  const c = { info: 'border-cyan-glow/25 bg-cyan-glow/5', warn: 'border-amber-300/30 bg-amber-400/10', error: 'border-red-400/30 bg-red-500/10' }[tone];
+  const c = { info: 'border-brand-line bg-brand-soft', warn: 'border-unsure-line bg-unsure-soft', error: 'border-fake-line bg-fake-soft' }[tone];
   return (
     <div role={tone === 'error' ? 'alert' : undefined} className={cn('rounded-xl border px-4 py-3 text-sm leading-relaxed', c, className)}>
       {children}
@@ -82,7 +80,7 @@ export function Notice({ tone = 'info', children, className }: { tone?: 'info' |
   );
 }
 
-export const field = 'w-full rounded-xl border border-white/15 bg-ink-950/60 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-cyan-glow/60 focus:outline-none';
+export const field = 'w-full rounded-xl border border-control bg-card px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand';
 
 export const bytes = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`);
 export const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });

@@ -29,7 +29,7 @@ export function AboutPage() {
             <ul className="space-y-5">
               {MODELS.map((m) => (
                 <li key={m.key}>
-                  <a href={`https://huggingface.co/${m.repo}`} target="_blank" rel="noreferrer" className="font-medium hover:text-cyan-glow">
+                  <a href={`https://huggingface.co/${m.repo}`} target="_blank" rel="noreferrer" className="font-medium hover:text-brand">
                     {m.name}
                   </a>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">

@@ -27,6 +27,8 @@ function localApi(): Plugin {
           out.headers.forEach((v, k) => res.setHeader(k, v));
           res.end(Buffer.from(await out.arrayBuffer()));
         } catch (e) {
+          if (req.destroyed && !req.complete) return; // the visitor left before the request finished
+          if (res.destroyed) return;
           next(e);
         }
       });

@@ -18,8 +18,8 @@ export function SectionHeading({ eyebrow, title, description, align = 'center' }
           viewport={{ once: true, margin: '-60px' }}
           className={align === 'center' ? 'flex justify-center' : ''}
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-glow/30 bg-cyan-glow/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-cyan-glow">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-neon" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-brand-line bg-brand-soft px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-brand">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" />
             {eyebrow}
           </span>
         </motion.div>
@@ -29,7 +29,7 @@ export function SectionHeading({ eyebrow, title, description, align = 'center' }
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6 }}
-        className="mt-5 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl"
+        className="mt-5 text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl"
       >
         {title}
       </motion.h2>

@@ -51,13 +51,13 @@ export function InvestigationsPage() {
               ))}
             </select>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={archived} onChange={(e) => setArchived(e.target.checked)} className="accent-cyan-400" /> Archived
+              <input type="checkbox" checked={archived} onChange={(e) => setArchived(e.target.checked)} className="accent-brand" /> Archived
             </label>
           </div>
           <ul className="space-y-3">
             {list.map((c) => (
               <li key={c.id}>
-                <Link to={`/investigations/${c.id}`} className="glass flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 transition-colors hover:border-cyan-glow/40">
+                <Link to={`/investigations/${c.id}`} className="surface flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 transition-colors hover:border-brand">
                   <span className="min-w-0">
                     <span className="block break-words font-display text-lg font-semibold">{c.title}</span>
                     <span className="text-sm text-muted-foreground">

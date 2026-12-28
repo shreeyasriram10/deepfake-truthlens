@@ -17,16 +17,16 @@ export function LearnPage() {
           <span>
             {n} of {LESSONS.length} lessons finished
           </span>
-          {n === LESSONS.length && <span className="text-emerald-300">All lessons complete</span>}
+          {n === LESSONS.length && <span className="text-real">All lessons complete</span>}
         </div>
-        <div className="mt-2 h-2 rounded-full bg-white/10">
-          <div className="h-full rounded-full bg-gradient-to-r from-cyan-glow to-violet-glow transition-all" style={{ width: `${(n / LESSONS.length) * 100}%` }} />
+        <div className="mt-2 h-2 rounded-full bg-track">
+          <div className="h-full rounded-full bg-brand transition-all" style={{ width: `${(n / LESSONS.length) * 100}%` }} />
         </div>
       </div>
       <ul className="grid gap-4 md:grid-cols-2">
         {LESSONS.map((l) => (
           <li key={l.id}>
-            <Link to={`/learn/${l.id}`} className="glass flex h-full items-center justify-between gap-4 rounded-2xl p-5 transition-colors hover:border-cyan-glow/40">
+            <Link to={`/learn/${l.id}`} className="surface flex h-full items-center justify-between gap-4 rounded-2xl p-5 transition-colors hover:border-brand">
               <span>
                 <span className="block font-display text-lg font-semibold">{l.title}</span>
                 <span className="text-sm text-muted-foreground">
@@ -34,7 +34,7 @@ export function LearnPage() {
                 </span>
               </span>
               {done[l.id] !== undefined && (
-                <span className="flex shrink-0 items-center gap-1.5 text-sm text-emerald-300">
+                <span className="flex shrink-0 items-center gap-1.5 text-sm text-real">
                   <CircleCheck className="h-5 w-5" aria-hidden /> {done[l.id]} of {l.quiz.length}
                 </span>
               )}
@@ -73,7 +73,7 @@ function LessonView({ index }: { index: number }) {
         {l.body.map((b) => (
           <section key={b.h}>
             <h2 className="font-display text-xl font-semibold">{b.h}</h2>
-            <p className="mt-2 max-w-prose leading-relaxed text-slate-300">{b.p}</p>
+            <p className="mt-2 max-w-prose leading-relaxed text-foreground/85">{b.p}</p>
           </section>
         ))}
         <Panel title="Check yourself">
@@ -88,8 +88,8 @@ function LessonView({ index }: { index: number }) {
               <fieldset key={q.q} disabled={checked} className="mb-6">
                 <legend className="mb-2 font-medium">{q.q}</legend>
                 {q.options.map((o, k) => (
-                  <label key={o} className={cn('mb-2 flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm', checked && k === q.correct ? 'border-emerald-400/60 bg-emerald-500/10' : checked && picked[i] === k ? 'border-red-400/60 bg-red-500/10' : 'border-white/10 hover:border-white/30')}>
-                    <input type="radio" required name={`q${i}`} checked={picked[i] === k} onChange={() => setPicked({ ...picked, [i]: k })} className="mt-0.5 accent-cyan-400" />
+                  <label key={o} className={cn('mb-2 flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm', checked && k === q.correct ? 'border-real bg-real-soft' : checked && picked[i] === k ? 'border-fake bg-fake-soft' : 'border-border hover:border-control')}>
+                    <input type="radio" required name={`q${i}`} checked={picked[i] === k} onChange={() => setPicked({ ...picked, [i]: k })} className="mt-0.5 accent-brand" />
                     {o}
                   </label>
                 ))}

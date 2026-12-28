@@ -44,7 +44,7 @@ export function IntelPage() {
     <Page title="News and research" intro="Published reporting on deepfakes from the last month, plus the newest detection papers. Headlines are chosen automatically and are not checked by TruthLens.">
       <div className="mb-6 flex flex-wrap items-center gap-2">
         {TOPICS.map(([k, l]) => (
-          <button key={k} type="button" aria-pressed={topic === k} onClick={() => setTopic(k)} className={cn('rounded-full px-3.5 py-1.5 text-sm', topic === k ? 'bg-sky-600 text-white' : 'border border-white/15 text-muted-foreground hover:text-foreground')}>
+          <button key={k} type="button" aria-pressed={topic === k} onClick={() => setTopic(k)} className={cn('rounded-full px-3.5 py-1.5 text-sm', topic === k ? 'bg-brand text-white' : 'border border-na-line bg-card text-muted-foreground hover:text-foreground')}>
             {l}
           </button>
         ))}
@@ -64,10 +64,10 @@ export function IntelPage() {
           <Panel title="In the news" aside={<span className="text-sm text-muted-foreground">Updated {when(feed.fetchedAt)}</span>}>
             {feed.errors.news && <Notice tone="warn">The news sources did not respond: {feed.errors.news}. Try again in a minute.</Notice>}
             {feed.newsSource === 'Hacker News' && <p className="mb-3 text-sm text-muted-foreground">The main news source is down, so these are articles shared on Hacker News.</p>}
-            <ul className="divide-y divide-white/10">
+            <ul className="divide-y divide-border">
               {news.slice(0, shown).map((n) => (
                 <li key={n.url} className="py-3">
-                  <a href={n.url} target="_blank" rel="noreferrer nofollow" className="break-words font-medium hover:text-cyan-glow">
+                  <a href={n.url} target="_blank" rel="noreferrer nofollow" className="break-words font-medium hover:text-brand">
                     {n.title}
                   </a>
                   <p className="mt-0.5 text-sm text-muted-foreground">
@@ -89,13 +89,13 @@ export function IntelPage() {
                 <ul className="space-y-2 text-sm">
                   {countries.slice(0, 10).map(([c, n]) => (
                     <li key={c}>
-                      <button type="button" aria-pressed={country === c} onClick={() => setCountry(country === c ? '' : c)} className={cn('w-full text-left', country === c && 'text-cyan-glow')}>
+                      <button type="button" aria-pressed={country === c} onClick={() => setCountry(country === c ? '' : c)} className={cn('w-full text-left', country === c && 'text-brand')}>
                         <span className="flex justify-between">
                           <span>{c}</span>
                           <span className="tabular-nums">{n}</span>
                         </span>
-                        <span className="mt-1 block h-1.5 rounded-full bg-white/10">
-                          <span className="block h-full rounded-full bg-cyan-glow" style={{ width: `${(n / most) * 100}%` }} />
+                        <span className="mt-1 block h-1.5 rounded-full bg-track">
+                          <span className="block h-full rounded-full bg-brand" style={{ width: `${(n / most) * 100}%` }} />
                         </span>
                       </button>
                     </li>
@@ -109,7 +109,7 @@ export function IntelPage() {
               <ul className="space-y-4 text-sm">
                 {feed.papers.map((p) => (
                   <li key={p.url}>
-                    <a href={p.url} target="_blank" rel="noreferrer" className="font-medium hover:text-cyan-glow">
+                    <a href={p.url} target="_blank" rel="noreferrer" className="font-medium hover:text-brand">
                       {p.title}
                     </a>
                     <p className="mt-0.5 text-muted-foreground">

@@ -98,14 +98,14 @@ export function InvestigationPage() {
             ) : null}
             <ul className="space-y-3">
               {files.map((a) => (
-                <li key={a.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 p-3">
+                <li key={a.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-border p-3">
                   {a.thumb && <img src={a.thumb} alt="" className="h-12 w-12 rounded-lg object-cover" />}
-                  <Link to={`/results/${a.id}`} className="min-w-0 flex-1 basis-40 hover:text-cyan-glow">
+                  <Link to={`/results/${a.id}`} className="min-w-0 flex-1 basis-40 hover:text-brand">
                     <span className="block truncate font-medium">{a.file.name}</span>
                     <span className="block truncate text-xs text-muted-foreground">SHA-256 {a.file.sha256}</span>
                   </Link>
                   <ResultPill value={a.classification} />
-                  <button type="button" className="text-sm text-muted-foreground hover:text-red-300" onClick={() => store.updateInvestigation(c.id, (x) => ({ analysisIds: x.analysisIds.filter((y) => y !== a.id) }), { type: 'evidence', text: `Removed ${a.file.name} from evidence`, sha256: a.file.sha256 })}>
+                  <button type="button" className="text-sm text-muted-foreground hover:text-fake" onClick={() => store.updateInvestigation(c.id, (x) => ({ analysisIds: x.analysisIds.filter((y) => y !== a.id) }), { type: 'evidence', text: `Removed ${a.file.name} from evidence`, sha256: a.file.sha256 })}>
                     Remove
                   </button>
                 </li>
@@ -140,11 +140,11 @@ export function InvestigationPage() {
             </form>
             <ul className="mt-5 space-y-4">
               {c.notes.map((n) => (
-                <li key={n.id} className="border-l-2 border-cyan-glow/30 pl-4 text-sm">
+                <li key={n.id} className="border-l-2 border-brand-line pl-4 text-sm">
                   <p className="whitespace-pre-wrap break-words">{n.text}</p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     {when(n.at)}{' '}
-                    <button type="button" className="ml-2 hover:text-red-300" onClick={() => store.updateInvestigation(c.id, (x) => ({ notes: x.notes.filter((y) => y.id !== n.id) }), { type: 'note', text: 'Deleted a note' })}>
+                    <button type="button" className="ml-2 hover:text-fake" onClick={() => store.updateInvestigation(c.id, (x) => ({ notes: x.notes.filter((y) => y.id !== n.id) }), { type: 'note', text: 'Deleted a note' })}>
                       Delete
                     </button>
                   </p>
@@ -205,13 +205,13 @@ export function InvestigationPage() {
                 </form>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {c.tags.map((t) => (
-                    <button key={t} type="button" aria-label={`Remove tag ${t}`} onClick={() => update((x) => ({ tags: x.tags.filter((y) => y !== t) }))} className="rounded-full border border-white/15 px-3 py-1 text-xs hover:border-red-400/50">
+                    <button key={t} type="button" aria-label={`Remove tag ${t}`} onClick={() => update((x) => ({ tags: x.tags.filter((y) => y !== t) }))} className="rounded-full border border-na-line px-3 py-1 text-xs hover:border-fake">
                       {t} ×
                     </button>
                   ))}
                 </div>
               </div>
-              <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
+              <div className="flex flex-wrap gap-2 border-t border-border pt-4">
                 <GlowButton size="sm" variant="ghost" onClick={() => update((x) => ({ archived: !x.archived }), c.archived ? 'Restored from the archive' : 'Archived')}>
                   {c.archived ? 'Restore' : 'Archive'}
                 </GlowButton>
@@ -224,7 +224,7 @@ export function InvestigationPage() {
           <Panel title="Evidence trail">
             <ol data-lenis-prevent className="max-h-96 space-y-3 overflow-y-auto text-sm">
               {data.events.map((e) => (
-                <li key={e.id} className="border-l-2 border-white/15 pl-3">
+                <li key={e.id} className="border-l-2 border-control pl-3">
                   <span className="block break-words">{e.text}</span>
                   <span className="text-xs text-muted-foreground">{when(e.at)}</span>
                   {e.sha256 && <span className="block truncate text-xs text-muted-foreground">SHA-256 {e.sha256}</span>}

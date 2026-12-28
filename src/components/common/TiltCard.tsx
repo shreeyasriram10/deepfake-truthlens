@@ -6,10 +6,9 @@ interface TiltCardProps {
   children: ReactNode;
   className?: string;
   intensity?: number;
-  glow?: boolean;
 }
 
-export function TiltCard({ children, className, intensity = 12, glow = true }: TiltCardProps) {
+export function TiltCard({ children, className, intensity = 12 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -33,7 +32,7 @@ export function TiltCard({ children, className, intensity = 12, glow = true }: T
       onMouseMove={handleMouseMove}
       onMouseLeave={reset}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      className={cn('relative', glow && 'border-glow', className)}
+      className={cn('relative', className)}
     >
       {children}
     </motion.div>

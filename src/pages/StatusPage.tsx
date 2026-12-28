@@ -28,7 +28,7 @@ export function StatusPage() {
   }, []);
   const Row = ({ label, ok, text }: S) => (
     <li className="flex items-start gap-3 py-3">
-      <span aria-hidden className={cn('mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full', ok === null ? 'bg-slate-500' : ok ? 'bg-emerald-400' : 'bg-amber-400')} />
+      <span aria-hidden className={cn('mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full', ok === null ? 'bg-na-mark' : ok ? 'bg-real-mark' : 'bg-unsure-mark')} />
       <span>
         {label}
         <span className="block text-sm text-muted-foreground">{text}</span>
@@ -39,10 +39,10 @@ export function StatusPage() {
     <Page narrow title="Service status" intro="Checked just now, from your browser.">
       <div className="space-y-6">
         <Panel title="Server">
-          <ul className="divide-y divide-white/10">{server ? server.map((s) => <Row key={s.label} {...s} />) : <Row label="TruthLens API" ok={null} text="Checking" />}</ul>
+          <ul className="divide-y divide-border">{server ? server.map((s) => <Row key={s.label} {...s} />) : <Row label="TruthLens API" ok={null} text="Checking" />}</ul>
         </Panel>
         <Panel title="Detector downloads">
-          <ul className="divide-y divide-white/10">
+          <ul className="divide-y divide-border">
             {MODELS.map((m) => (
               <Row key={m.key} label={m.name} ok={models[m.key] ?? null} text={models[m.key] === undefined ? 'Checking' : models[m.key] ? `Available from Hugging Face, ${m.sizeMB} MB` : 'Cannot be reached from your network'} />
             ))}

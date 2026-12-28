@@ -55,7 +55,7 @@
 | 42 | Security headers and rate limits | Working | All pages | `vercel.json`, `api/` | None | U, L pass | None | Limits are per server instance |
 | 43 | Works without WebGL, direct links, 404 page | Working | All pages | `vercel.json` | None | B, L pass | None | |
 | 44 | Mobile, tablet and desktop layout | Working | All pages | None | None | B: 22 routes at 3 widths, no overflow | None | Not tested on a physical phone |
-| 45 | Light theme | None | High contrast only | None | None | Not applicable | None | |
+| 45 | Light theme with checked contrast | Working | Every page | Not needed | Not needed | B pass, plus an axe-core WCAG 2.1 AA check on every route | None | Light only. There is no dark theme |
 
 ## Detectors tested and rejected
 

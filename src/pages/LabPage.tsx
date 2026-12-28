@@ -106,7 +106,7 @@ export function LabPage() {
           {error}
         </Notice>
       )}
-      <p role="status" className={busy ? 'mb-6 text-sm text-cyan-glow' : 'sr-only'}>
+      <p role="status" className={busy ? 'mb-6 text-sm text-brand' : 'sr-only'}>
         {busy ?? ''}
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -122,7 +122,7 @@ export function LabPage() {
             <div className="mt-6">
               <label className="block text-sm">
                 Count as synthetic from {Math.round(cut * 100)}%
-                <input type="range" min={0.05} max={0.95} step={0.05} value={cut} onChange={(e) => setCut(+e.target.value)} className="mt-2 w-full accent-cyan-400" />
+                <input type="range" min={0.05} max={0.95} step={0.05} value={cut} onChange={(e) => setCut(+e.target.value)} className="mt-2 w-full accent-brand" />
               </label>
               <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
                 {(
@@ -141,7 +141,7 @@ export function LabPage() {
                   </div>
                 ))}
               </dl>
-              {rows.length < 100 && <p className="mt-4 text-sm text-amber-300">Only {rows.length} images. Figures from a set this small can be far off.</p>}
+              {rows.length < 100 && <p className="mt-4 text-sm text-unsure">Only {rows.length} images. Figures from a set this small can be far off.</p>}
               <GlowButton size="sm" variant="outline" className="mt-4" onClick={() => download('truthlens-benchmark.csv', toCsv([['file', 'label', 'score'], ...rows.map((r) => [r.name, r.fake ? 'generated' : 'real', r.score.toFixed(5)])]), 'text/csv')}>
                 Export scores
               </GlowButton>
@@ -160,8 +160,8 @@ export function LabPage() {
                       <span>{r.name}</span>
                       <span className="tabular-nums">{pct(r.score)}</span>
                     </span>
-                    <span className="mt-1 block h-2 rounded-full bg-white/10">
-                      <span className="block h-full rounded-full bg-cyan-glow" style={{ width: `${r.score * 100}%` }} />
+                    <span className="mt-1 block h-2 rounded-full bg-track">
+                      <span className="block h-full rounded-full bg-brand" style={{ width: `${r.score * 100}%` }} />
                     </span>
                   </li>
                 ))}
@@ -171,7 +171,7 @@ export function LabPage() {
           )}
         </Panel>
       </div>
-      <p className={`${field} mt-6 border-white/10 text-muted-foreground`}>
+      <p className={`${field} mt-6 border-border text-muted-foreground`}>
         Published by the model’s authors: {spec.published} {spec.weakness}
       </p>
     </Page>

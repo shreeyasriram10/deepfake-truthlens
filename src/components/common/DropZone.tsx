@@ -45,13 +45,13 @@ export function DropZone({ onFiles, multiple, accept = 'image/*,video/*,audio/*'
           take(e.dataTransfer.files);
         }}
         className={cn(
-          'glass block cursor-pointer rounded-3xl border-2 border-dashed text-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-neon',
+          'surface block cursor-pointer rounded-3xl border-2 border-dashed text-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand',
           compact ? 'px-4 py-8' : 'px-6 py-16',
-          over ? 'border-cyan-neon bg-cyan-glow/10' : 'border-white/15 hover:border-cyan-glow/50',
+          over ? 'border-brand bg-brand-soft' : 'border-brand-line hover:border-brand',
           disabled && 'pointer-events-none opacity-50',
         )}
       >
-        <Upload className={cn('mx-auto text-cyan-glow', compact ? 'h-6 w-6' : 'h-9 w-9')} aria-hidden />
+        <Upload className={cn('mx-auto text-brand', compact ? 'h-6 w-6' : 'h-9 w-9')} aria-hidden />
         <span className="mt-4 block font-display text-lg font-medium">{label}</span>
         {hint && <span className="mx-auto mt-1.5 block max-w-md text-sm text-muted-foreground">{hint}</span>}
       </label>

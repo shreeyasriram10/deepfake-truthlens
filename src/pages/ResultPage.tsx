@@ -34,17 +34,17 @@ function Models({ a }: { a: Analysis }) {
                 <p className="tabular-nums">{m.status === 'completed' ? `${(m.score! * 100).toFixed(1)}% synthetic` : m.status === 'skipped' ? 'Not run' : 'Failed'}</p>
               </div>
               {m.status === 'completed' && (
-                <div className="relative mt-2 h-2 rounded-full bg-white/10" role="img" aria-label={`Score ${(m.score! * 100).toFixed(1)} percent, thresholds at ${THRESHOLDS.low * 100} and ${THRESHOLDS.high * 100} percent`}>
-                  <div className="h-full rounded-full bg-gradient-to-r from-cyan-glow to-violet-glow" style={{ width: `${m.score! * 100}%` }} />
+                <div className="relative mt-2 h-2 rounded-full bg-track" role="img" aria-label={`Score ${(m.score! * 100).toFixed(1)} percent, thresholds at ${THRESHOLDS.low * 100} and ${THRESHOLDS.high * 100} percent`}>
+                  <div className="h-full rounded-full bg-brand" style={{ width: `${m.score! * 100}%` }} />
                   {[THRESHOLDS.low, THRESHOLDS.high].map((t) => (
-                    <span key={t} className="absolute -top-1 h-4 w-px bg-white/60" style={{ left: `${t * 100}%` }} />
+                    <span key={t} className="absolute -top-1 h-4 w-px bg-foreground/70" style={{ left: `${t * 100}%` }} />
                   ))}
                 </div>
               )}
               <p className="mt-2 text-sm text-muted-foreground">{m.detail}</p>
-              {m.status === 'completed' && m.caveat && !(m.weight === 'high-only' && m.score! >= THRESHOLDS.high) && <p className="mt-1 text-sm text-amber-300">Not counted: {m.caveat}.</p>}
+              {m.status === 'completed' && m.caveat && !(m.weight === 'high-only' && m.score! >= THRESHOLDS.high) && <p className="mt-1 text-sm text-unsure">Not counted: {m.caveat}.</p>}
               <details className="mt-1 text-sm text-muted-foreground">
-                <summary className="cursor-pointer text-cyan-glow">About this detector</summary>
+                <summary className="cursor-pointer text-brand">About this detector</summary>
                 <p className="mt-1.5 break-words">
                   <a className="underline" href={`https://huggingface.co/${m.repo}`} target="_blank" rel="noreferrer">
                     {m.repo}
@@ -69,7 +69,7 @@ function Score({ a }: { a: Analysis }) {
     <Panel title="Trust Score">
       {t ? (
         <>
-          <p className="font-display text-4xl font-semibold tabular-nums">
+          <p className="text-balance font-display text-4xl font-semibold tabular-nums">
             {t.score}
             <span className="text-lg text-muted-foreground"> / 100</span>
           </p>
@@ -101,18 +101,18 @@ function Metadata({ a }: { a: Analysis }) {
     <Panel title="Metadata">
       <ul className="space-y-2 text-sm">
         {a.metadata.flags.map((f, i) => (
-          <li key={i} className={cn('border-l-2 pl-3', f.level === 'strong' ? 'border-red-400' : f.level === 'notice' ? 'border-amber-300' : 'border-white/20 text-muted-foreground')}>
+          <li key={i} className={cn('border-l-2 pl-3', f.level === 'strong' ? 'border-fake' : f.level === 'notice' ? 'border-unsure-mark' : 'border-control text-muted-foreground')}>
             {f.text}
           </li>
         ))}
       </ul>
       {a.metadata.entries.length > 0 && (
         <details className="mt-4">
-          <summary className="cursor-pointer text-sm text-cyan-glow">All fields ({a.metadata.entries.length})</summary>
+          <summary className="cursor-pointer text-sm text-brand">All fields ({a.metadata.entries.length})</summary>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter fields" aria-label="Filter metadata" className={cn(field, 'mt-3')} />
           <dl data-lenis-prevent className="mt-3 max-h-80 overflow-y-auto text-sm">
             {rows.map((e, i) => (
-              <div key={i} className="grid gap-x-4 border-b border-white/5 py-2 sm:grid-cols-[180px_1fr]">
+              <div key={i} className="grid gap-x-4 border-b border-border py-2 sm:grid-cols-[180px_1fr]">
                 <dt className="break-words text-muted-foreground">
                   {e.group}: {e.key}
                 </dt>
@@ -145,7 +145,7 @@ function AddToCase({ a }: { a: Analysis }) {
   return (
     <Panel title="Investigation">
       {inCases.map((c) => (
-        <Link key={c.id} to={`/investigations/${c.id}`} className="mb-2 block text-sm text-cyan-glow hover:underline">
+        <Link key={c.id} to={`/investigations/${c.id}`} className="mb-2 block text-sm text-brand hover:underline">
           {c.title}
         </Link>
       ))}
@@ -182,7 +182,7 @@ function Similar({ a }: { a: Analysis }) {
       <ul className="space-y-3">
         {found.map(({ b, d, same }) => (
           <li key={b.id}>
-            <Link to={`/results/${b.id}`} className="flex items-center gap-3 text-sm hover:text-cyan-glow">
+            <Link to={`/results/${b.id}`} className="flex items-center gap-3 text-sm hover:text-brand">
               {b.thumb && <img src={b.thumb} alt="" className="h-12 w-12 rounded-lg object-cover" />}
               <span className="min-w-0">
                 <span className="block truncate">{b.file.name}</span>
@@ -308,7 +308,7 @@ export function ResultPage() {
           <ProvenancePanel p={a.provenance} />
           <Metadata a={a} />
           <Panel title="Measurements">
-            <dl className="divide-y divide-white/10">
+            <dl className="divide-y divide-border">
               {a.measurements.map((m) => (
                 <div key={m.key} className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[220px_1fr] sm:gap-4">
                   <dt className="text-sm">

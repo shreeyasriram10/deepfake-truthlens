@@ -91,7 +91,7 @@ export function AskPanel({ analysis }: { analysis: Analysis }) {
       title="Ask about this result"
       aside={
         msgs.length > 0 && (
-          <button type="button" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-cyan-glow" onClick={() => download('truthlens-conversation.txt', msgs.map((m) => `${m.role === 'user' ? 'You' : 'TruthLens'}: ${m.content}`).join('\n\n'), 'text/plain')}>
+          <button type="button" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-brand" onClick={() => download('truthlens-conversation.txt', msgs.map((m) => `${m.role === 'user' ? 'You' : 'TruthLens'}: ${m.content}`).join('\n\n'), 'text/plain')}>
             <Download className="h-4 w-4" /> Save conversation
           </button>
         )
@@ -101,10 +101,10 @@ export function AskPanel({ analysis }: { analysis: Analysis }) {
       {msgs.length > 0 && (
         <div data-lenis-prevent aria-live="polite" className="mb-4 max-h-96 space-y-3 overflow-y-auto">
           {msgs.map((m, i) => (
-            <div key={i} className={cn('w-fit max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed', m.role === 'user' ? 'ml-auto bg-sky-600/40' : 'bg-white/5')}>
+            <div key={i} className={cn('w-fit max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed', m.role === 'user' ? 'ml-auto bg-brand-soft' : 'bg-secondary')}>
               <p className="whitespace-pre-wrap break-words">{m.content}</p>
               {m.role === 'assistant' && (
-                <button type="button" aria-label="Copy answer" className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-cyan-glow" onClick={() => navigator.clipboard.writeText(m.content).then(() => toast.success('Copied'), () => toast.error('Your browser blocked copying'))}>
+                <button type="button" aria-label="Copy answer" className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-brand" onClick={() => navigator.clipboard.writeText(m.content).then(() => toast.success('Copied'), () => toast.error('Your browser blocked copying'))}>
                   <Copy className="h-3 w-3" /> Copy
                 </button>
               )}
@@ -115,7 +115,7 @@ export function AskPanel({ analysis }: { analysis: Analysis }) {
       )}
       <div className="mb-3 flex flex-wrap gap-2">
         {SUGGESTED.map((s) => (
-          <button key={s} type="button" disabled={busy} onClick={() => ask(s)} className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-muted-foreground hover:border-cyan-glow/50 hover:text-foreground">
+          <button key={s} type="button" disabled={busy} onClick={() => ask(s)} className="rounded-full border border-na-line px-3 py-1.5 text-xs text-muted-foreground hover:border-brand hover:text-foreground">
             {s}
           </button>
         ))}

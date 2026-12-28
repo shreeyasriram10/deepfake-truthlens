@@ -182,7 +182,7 @@ export async function reportPdf(r: ReportFile, analyses: Analysis[]): Promise<Bl
     return p.height * s;
   };
 
-  doc.setFillColor(8, 14, 34);
+  doc.setFillColor(31, 79, 216);
   doc.rect(0, 0, W, 84, 'F');
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');

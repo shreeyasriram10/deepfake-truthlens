@@ -24,7 +24,7 @@ function canRender3D() {
 
 const Still = () => (
   <div aria-hidden className="flex h-full w-full items-center justify-center">
-    <div className="aspect-square h-3/5 max-h-96 rounded-full border border-cyan-glow/20 bg-[radial-gradient(circle_at_35%_30%,rgba(56,189,248,0.25),rgba(139,92,246,0.12)_45%,transparent_70%)]" />
+    <div className="aspect-square h-3/5 max-h-96 rounded-full border border-brand-line bg-[radial-gradient(circle_at_35%_30%,#FFFFFF,#E3EBFD_60%,#D3DFFB)]" />
   </div>
 );
 

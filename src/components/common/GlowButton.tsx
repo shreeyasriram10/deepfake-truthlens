@@ -3,7 +3,7 @@ import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@/lib/utils';
 
 interface GlowButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'ghost' | 'outline' | 'danger';
+  variant?: 'primary' | 'inverse' | 'ghost' | 'outline' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   /** Render the single child (for example a Link) with the button's styling. */
   asChild?: boolean;
@@ -11,10 +11,11 @@ interface GlowButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const sizes = { sm: 'px-4 py-2 text-sm', md: 'px-6 py-2.5 text-sm', lg: 'px-8 py-3.5 text-base' };
 const variants = {
-  primary: 'bg-gradient-to-r from-sky-600 to-violet-600 text-white shadow-[0_0_24px_rgba(56,189,248,0.3)] hover:from-sky-500 hover:to-violet-500',
-  outline: 'border border-cyan-glow/40 text-cyan-glow hover:border-cyan-glow/80 hover:bg-cyan-glow/10',
-  ghost: 'text-foreground/80 hover:bg-white/5 hover:text-foreground',
-  danger: 'border border-red-400/40 text-red-300 hover:bg-red-500/10',
+  primary: 'bg-brand text-white shadow-sm hover:bg-brand-strong',
+  inverse: 'bg-white text-brand hover:bg-brand-soft',
+  outline: 'border border-brand-line bg-card text-brand hover:border-brand hover:bg-brand-soft',
+  ghost: 'text-foreground/80 hover:bg-secondary hover:text-foreground',
+  danger: 'border border-fake-line bg-card text-fake hover:bg-fake-soft',
 };
 
 export const GlowButton = forwardRef<HTMLButtonElement, GlowButtonProps>(({ className, variant = 'primary', size = 'md', asChild, type, ...props }, ref) => {

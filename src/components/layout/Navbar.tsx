@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { when } from '@/components/common/ui';
 import { openPalette } from './CommandPalette';
 
-const icon = 'relative flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground';
+const icon = 'relative flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground';
 
 function Notifications() {
   const [open, setOpen] = useState(false);
@@ -31,14 +31,14 @@ function Notifications() {
     <div ref={box} className="relative">
       <button type="button" className={icon} aria-expanded={open} aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'} onClick={() => setOpen(!open)}>
         <Bell className="h-5 w-5" />
-        {unread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-cyan-neon px-1 text-[10px] font-bold text-black">{unread > 9 ? '9+' : unread}</span>}
+        {unread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-white">{unread > 9 ? '9+' : unread}</span>}
       </button>
       {open && (
-        <div className="glass-strong fixed right-4 top-16 z-50 w-[min(92vw,360px)] rounded-2xl p-2 shadow-2xl">
+        <div className="surface-raised fixed right-4 top-16 z-50 w-[min(92vw,360px)] rounded-2xl p-2 shadow-2xl">
           <div className="flex items-center justify-between px-3 py-2">
             <span className="font-medium">Activity</span>
             {unread > 0 && (
-              <button type="button" className="text-sm text-cyan-glow hover:underline" onClick={() => store.markRead()}>
+              <button type="button" className="text-sm text-brand hover:underline" onClick={() => store.markRead()}>
                 Mark all read
               </button>
             )}
@@ -48,14 +48,14 @@ function Notifications() {
               const href = e.type === 'deletion' ? null : e.analysisId ? `/results/${e.analysisId}` : e.investigationId ? `/investigations/${e.investigationId}` : null;
               const body = (
                 <>
-                  <span className={cn('block break-words text-sm', !e.read && 'font-medium text-foreground', e.failed && 'text-red-300')}>{e.text}</span>
+                  <span className={cn('block break-words text-sm', !e.read && 'font-medium text-foreground', e.failed && 'text-fake')}>{e.text}</span>
                   <span className="text-xs text-muted-foreground">{when(e.at)}</span>
                 </>
               );
               return (
                 <li key={e.id}>
                   {href ? (
-                    <Link to={href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 text-muted-foreground hover:bg-white/5">
+                    <Link to={href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 text-muted-foreground hover:bg-secondary">
                       {body}
                     </Link>
                   ) : (
@@ -86,19 +86,19 @@ export function Navbar() {
 
   return (
     <header className="fixed left-0 top-0 z-50 w-full">
-      <div className={cn('transition-colors duration-500', scrolled || open ? 'glass-strong border-x-0 border-t-0' : 'border-b border-transparent')}>
+      <div className={cn('transition-colors duration-500', scrolled || open ? 'surface-raised border-x-0 border-t-0' : 'border-b border-transparent')}>
         <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-glow to-violet-glow">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand">
               <ScanEye className="h-5 w-5 text-white" aria-hidden />
             </span>
             <span className="font-display text-lg font-semibold tracking-tight">
-              TruthLens<span className="text-gradient"> AI</span>
+              TruthLens<span className="text-brand"> AI</span>
             </span>
           </Link>
           <div className="hidden items-center lg:flex">
             {navLinks.map((l) => (
-              <NavLink key={l.href} to={l.href} className={({ isActive }) => cn('rounded-full px-3.5 py-2 text-sm transition-colors hover:text-foreground', isActive ? 'bg-white/10 text-foreground' : 'text-muted-foreground')}>
+              <NavLink key={l.href} to={l.href} className={({ isActive }) => cn('rounded-full px-3.5 py-2 text-sm transition-colors hover:text-foreground', isActive ? 'bg-brand-soft text-brand' : 'text-muted-foreground')}>
                 {l.label}
               </NavLink>
             ))}
@@ -119,10 +119,10 @@ export function Navbar() {
       </div>
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="glass-strong overflow-hidden lg:hidden">
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="surface-raised overflow-hidden lg:hidden">
             <div className="grid grid-cols-2 gap-1 px-4 py-4">
               {[...navLinks, { label: 'Account', href: '/account' }].map((l) => (
-                <NavLink key={l.href} to={l.href} className={({ isActive }) => cn('rounded-lg px-4 py-3 text-sm', isActive ? 'bg-white/10 text-foreground' : 'text-muted-foreground')}>
+                <NavLink key={l.href} to={l.href} className={({ isActive }) => cn('rounded-lg px-4 py-3 text-sm', isActive ? 'bg-brand-soft text-brand' : 'text-muted-foreground')}>
                   {l.label}
                 </NavLink>
               ))}

@@ -53,7 +53,7 @@ export function DashboardPage() {
         </select>
       }
     >
-      <dl className="mb-6 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-white/10 py-6 sm:grid-cols-3 lg:grid-cols-6">
+      <dl className="mb-6 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border py-6 sm:grid-cols-3 lg:grid-cols-6">
         {(
           [
             ['Files analysed', list.length, '/results'],
@@ -68,7 +68,7 @@ export function DashboardPage() {
             <dt className="text-sm text-muted-foreground">{k}</dt>
             <dd className="mt-1 font-display text-3xl font-semibold tabular-nums">
               {href ? (
-                <Link to={href} className="hover:text-cyan-glow">
+                <Link to={href} className="hover:text-brand">
                   {v}
                 </Link>
               ) : (
@@ -87,7 +87,7 @@ export function DashboardPage() {
               </div>
             ))}
           </div>
-          <div className="mt-2 flex justify-between border-t border-white/10 pt-2 text-xs text-muted-foreground">
+          <div className="mt-2 flex justify-between border-t border-border pt-2 text-xs text-muted-foreground">
             <span>{cols[0].d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
             <span>Most in one day: {top}</span>
             <span>Today</span>
@@ -107,13 +107,13 @@ export function DashboardPage() {
               const n = list.filter((a) => a.kind === k).length;
               return (
                 <li key={k}>
-                  <Link to={`/results?kind=${k}`} className="block hover:text-cyan-glow">
+                  <Link to={`/results?kind=${k}`} className="block hover:text-brand">
                     <span className="flex justify-between text-sm">
                       <span>{l}</span>
                       <span className="tabular-nums">{n}</span>
                     </span>
-                    <span className="mt-1.5 block h-2 rounded-full bg-white/10">
-                      <span className="block h-full rounded-full bg-cyan-glow" style={{ width: `${list.length ? (n / list.length) * 100 : 0}%` }} />
+                    <span className="mt-1.5 block h-2 rounded-full bg-track">
+                      <span className="block h-full rounded-full bg-brand" style={{ width: `${list.length ? (n / list.length) * 100 : 0}%` }} />
                     </span>
                   </Link>
                 </li>
@@ -122,10 +122,10 @@ export function DashboardPage() {
           </ul>
         </Panel>
         <Panel title="Recent results" className="lg:col-span-2">
-          <ul className="divide-y divide-white/10">
+          <ul className="divide-y divide-border">
             {data.analyses.slice(0, 6).map((a) => (
               <li key={a.id}>
-                <Link to={`/results/${a.id}`} className="flex flex-wrap items-center gap-3 py-3 hover:text-cyan-glow">
+                <Link to={`/results/${a.id}`} className="flex flex-wrap items-center gap-3 py-3 hover:text-brand">
                   <span className="min-w-0 flex-1 basis-40 truncate">{a.file.name}</span>
                   <ResultPill value={a.classification} />
                   <span className="text-xs text-muted-foreground">{when(a.createdAt)}</span>
@@ -146,7 +146,7 @@ export function DashboardPage() {
                 </li>
               ))}
             </ul>
-            <Link to="/status" className="mt-4 inline-block text-sm text-cyan-glow hover:underline">
+            <Link to="/status" className="mt-4 inline-block text-sm text-brand hover:underline">
               Service status
             </Link>
           </Panel>
@@ -157,7 +157,7 @@ export function DashboardPage() {
                 .slice(0, 5)
                 .map((c) => (
                   <li key={c.id}>
-                    <Link to={`/investigations/${c.id}`} className="hover:text-cyan-glow">
+                    <Link to={`/investigations/${c.id}`} className="hover:text-brand">
                       {c.title}
                     </Link>
                   </li>

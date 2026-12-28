@@ -137,11 +137,11 @@ export function AnalyzePage() {
           {jobs.length > 0 && (
             <ul className="space-y-3" aria-live="polite">
               {jobs.map((j) => (
-                <li key={j.key} className="glass rounded-2xl p-4">
+                <li key={j.key} className="surface rounded-2xl p-4">
                   <div className="flex flex-wrap items-center gap-3">
-                    {j.state === 'running' && <LoaderCircle className="h-5 w-5 shrink-0 animate-spin text-cyan-glow" aria-hidden />}
-                    {j.state === 'done' && <CircleCheck className="h-5 w-5 shrink-0 text-emerald-300" aria-hidden />}
-                    {j.state === 'failed' && <CircleAlert className="h-5 w-5 shrink-0 text-red-300" aria-hidden />}
+                    {j.state === 'running' && <LoaderCircle className="h-5 w-5 shrink-0 animate-spin text-brand" aria-hidden />}
+                    {j.state === 'done' && <CircleCheck className="h-5 w-5 shrink-0 text-real" aria-hidden />}
+                    {j.state === 'failed' && <CircleAlert className="h-5 w-5 shrink-0 text-fake" aria-hidden />}
                     <div className="min-w-0 flex-1 basis-40">
                       <p className="truncate font-medium">{j.file.name}</p>
                       <p className="text-sm text-muted-foreground">
@@ -163,9 +163,9 @@ export function AnalyzePage() {
                       </GlowButton>
                     )}
                   </div>
-                  {j.state === 'running' && j.stage?.fraction !== undefined && <progress className="mt-3 h-1.5 w-full overflow-hidden rounded-full accent-cyan-400" value={j.stage.fraction} max={1} aria-label={j.stage.label} />}
+                  {j.state === 'running' && j.stage?.fraction !== undefined && <progress className="mt-3 h-1.5 w-full overflow-hidden rounded-full accent-brand" value={j.stage.fraction} max={1} aria-label={j.stage.label} />}
                   {j.duplicateOf && (
-                    <p className="mt-3 text-sm text-amber-300">
+                    <p className="mt-3 text-sm text-unsure">
                       You analysed this exact file before.{' '}
                       <Link className="underline" to={`/results/${j.duplicateOf.id}`}>
                         See the earlier result
@@ -180,14 +180,14 @@ export function AnalyzePage() {
         <aside className="min-w-0 space-y-6">
           <Panel title="Options">
             <label className="flex items-start gap-3 text-sm">
-              <input type="checkbox" className="mt-1 accent-cyan-400" checked={settings?.runModels ?? true} onChange={(e) => store.saveSettings({ runModels: e.target.checked })} />
+              <input type="checkbox" className="mt-1 accent-brand" checked={settings?.runModels ?? true} onChange={(e) => store.saveSettings({ runModels: e.target.checked })} />
               <span>
                 Run AI detectors
                 <span className="block text-muted-foreground">Downloads up to {total} MB from Hugging Face the first time. Your browser then reuses them.</span>
               </span>
             </label>
             <label className="mt-4 flex items-start gap-3 text-sm">
-              <input type="checkbox" className="mt-1 accent-cyan-400" checked={settings?.keepOriginals ?? true} onChange={(e) => store.saveSettings({ keepOriginals: e.target.checked })} />
+              <input type="checkbox" className="mt-1 accent-brand" checked={settings?.keepOriginals ?? true} onChange={(e) => store.saveSettings({ keepOriginals: e.target.checked })} />
               <span>
                 Keep a copy in this browser
                 <span className="block text-muted-foreground">Lets you replay files under 50 MB on the results page.</span>
@@ -205,8 +205,8 @@ export function AnalyzePage() {
             <ul className="mt-2 space-y-1">
               {SAMPLES.map((s) => (
                 <li key={s.file}>
-                  <button type="button" disabled={loadingUrl} onClick={() => loadUrl(`/samples/${s.file}`)} className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-white/5">
-                    <span className="text-cyan-glow">{s.label}</span>
+                  <button type="button" disabled={loadingUrl} onClick={() => loadUrl(`/samples/${s.file}`)} className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-secondary">
+                    <span className="text-brand">{s.label}</span>
                     <span className="block text-xs text-muted-foreground">{s.note}</span>
                   </button>
                 </li>

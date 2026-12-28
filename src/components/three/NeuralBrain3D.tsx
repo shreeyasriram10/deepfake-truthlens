@@ -51,23 +51,23 @@ function NeuralBrain() {
       {/* Wireframe brain sphere */}
       <mesh>
         <icosahedronGeometry args={[1.4, 2]} />
-        <meshBasicMaterial color="#8B5CF6" wireframe transparent opacity={0.25} />
+        <meshBasicMaterial color="#5B7FD9" wireframe transparent opacity={0.25} />
       </mesh>
       {/* Inner glow core */}
       <mesh ref={innerRef}>
         <sphereGeometry args={[0.7, 24, 24]} />
-        <meshBasicMaterial color="#00E5FF" transparent opacity={0.12} />
+        <meshBasicMaterial color="#1F4FD8" transparent opacity={0.12} />
       </mesh>
       {/* Neural nodes */}
       {nodePositions.map((p, i) => (
         <mesh key={i} position={p}>
           <sphereGeometry args={[0.025, 8, 8]} />
-          <meshBasicMaterial color={i % 2 ? '#00E5FF' : '#38BDF8'} />
+          <meshBasicMaterial color={i % 2 ? '#1F4FD8' : '#0B7DB8'} />
         </mesh>
       ))}
       {/* Neural connections */}
       {connections.map(([a, b], i) => (
-        <Line key={i} points={[a, b]} color="#38BDF8" lineWidth={1} transparent opacity={0.3} />
+        <Line key={i} points={[a, b]} color="#0B7DB8" lineWidth={1} transparent opacity={0.3} />
       ))}
     </group>
   );

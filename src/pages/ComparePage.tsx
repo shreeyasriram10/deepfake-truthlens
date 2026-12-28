@@ -23,19 +23,19 @@ function ImageCompare({ c }: { c: Comparison }) {
     if (zoom > 1) setAt({ x: px, y: Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)) });
     if (mode === 'slider' && drag.current) setX(px);
   };
-  const boxes = c.regions.map((r, i) => <span key={i} aria-hidden className="absolute border-2 border-amber-300" style={{ left: `${r.x * 100}%`, top: `${r.y * 100}%`, width: `${r.w * 100}%`, height: `${r.h * 100}%` }} />);
-  const frame = 'relative overflow-hidden rounded-xl bg-black/50';
+  const boxes = c.regions.map((r, i) => <span key={i} aria-hidden className="absolute border-2 border-marker" style={{ left: `${r.x * 100}%`, top: `${r.y * 100}%`, width: `${r.w * 100}%`, height: `${r.h * 100}%` }} />);
+  const frame = 'relative overflow-hidden rounded-xl bg-stage';
   return (
     <Panel>
       <div className="mb-4 flex flex-wrap items-center gap-2">
         {([['slider', 'Slider'], ['side', 'Side by side'], ['diff', 'Differences']] as [Mode, string][]).map(([k, l]) => (
-          <button key={k} type="button" aria-pressed={mode === k} onClick={() => setMode(k)} className={cn('rounded-full px-3.5 py-1.5 text-sm', mode === k ? 'bg-sky-600 text-white' : 'border border-white/15 text-muted-foreground')}>
+          <button key={k} type="button" aria-pressed={mode === k} onClick={() => setMode(k)} className={cn('rounded-full px-3.5 py-1.5 text-sm', mode === k ? 'bg-brand text-white' : 'border border-na-line bg-card text-muted-foreground')}>
             {l}
           </button>
         ))}
         <label className="ml-auto flex items-center gap-3 text-sm">
           Zoom {zoom}×
-          <input type="range" min={1} max={8} step={0.5} value={zoom} onChange={(e) => setZoom(+e.target.value)} className="accent-cyan-400" />
+          <input type="range" min={1} max={8} step={0.5} value={zoom} onChange={(e) => setZoom(+e.target.value)} className="accent-brand" />
         </label>
       </div>
       {mode === 'side' ? (
@@ -66,12 +66,12 @@ function ImageCompare({ c }: { c: Comparison }) {
               <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - x}% 0 0)` }}>
                 <img src={c.a.url} alt={c.a.name} draggable={false} style={style} className="h-full w-full" />
               </div>
-              <span aria-hidden className="pointer-events-none absolute inset-y-0 w-0.5 bg-cyan-neon" style={{ left: `${x}%` }} />
+              <span aria-hidden className="pointer-events-none absolute inset-y-0 w-0.5 bg-brand" style={{ left: `${x}%` }} />
             </>
           )}
         </div>
       )}
-      {mode === 'slider' && <input type="range" min={0} max={100} value={x} onChange={(e) => setX(+e.target.value)} aria-label="Slider position" className="mt-4 w-full accent-cyan-400" />}
+      {mode === 'slider' && <input type="range" min={0} max={100} value={x} onChange={(e) => setX(+e.target.value)} aria-label="Slider position" className="mt-4 w-full accent-brand" />}
       <p className="mt-3 text-sm text-muted-foreground">
         {mode === 'slider' && `Left of the line: ${c.a.name}. Right: ${c.b.name}.`}
         {mode === 'side' && 'Both pictures zoom to the same point as you move the pointer.'}
@@ -148,7 +148,7 @@ export function ComparePage() {
             <Panel title="Frames at the same time">
               <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                 {c.frames.map((f) => (
-                  <li key={f.t} className={cn('overflow-hidden rounded-xl border', f.distance > 10 ? 'border-amber-300/70' : 'border-white/10')}>
+                  <li key={f.t} className={cn('overflow-hidden rounded-xl border', f.distance > 10 ? 'border-unsure-mark' : 'border-border')}>
                     <img src={f.a} alt={`First video at ${clock(f.t)}`} className="w-full" />
                     <img src={f.b} alt={`Second video at ${clock(f.t)}`} className="w-full" />
                     <p className="px-2 py-1.5 text-xs text-muted-foreground">
@@ -201,10 +201,10 @@ export function ComparePage() {
                         ['SHA-256', c.a.sha256, c.b.sha256],
                       ] as const
                     ).map(([k, x, y]) => (
-                      <tr key={k} className="border-t border-white/10 align-top">
+                      <tr key={k} className="border-t border-border align-top">
                         <th className="py-2 pr-2 font-normal text-muted-foreground">{k}</th>
                         <td className="break-all py-2 pr-3">{x}</td>
-                        <td className={cn('break-all py-2', x !== y && 'text-amber-300')}>{y}</td>
+                        <td className={cn('break-all py-2', x !== y && 'text-unsure')}>{y}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -215,12 +215,12 @@ export function ComparePage() {
           {c.kind === 'image' && (
             <Panel title="Metadata differences">
               {c.metadata.length ? (
-                <dl data-lenis-prevent className="max-h-96 divide-y divide-white/10 overflow-y-auto text-sm">
+                <dl data-lenis-prevent className="max-h-96 divide-y divide-border overflow-y-auto text-sm">
                   {c.metadata.map((m) => (
                     <div key={m.key} className="grid gap-1 py-2 sm:grid-cols-3 sm:gap-4">
                       <dt className="break-words text-muted-foreground">{m.key}</dt>
                       <dd className="break-words">{m.a}</dd>
-                      <dd className="break-words text-amber-300">{m.b}</dd>
+                      <dd className="break-words text-unsure">{m.b}</dd>
                     </div>
                   ))}
                 </dl>
