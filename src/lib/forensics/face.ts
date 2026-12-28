@@ -5,6 +5,7 @@ const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmark
 let landmarker: Promise<FaceLandmarker> | null = null;
 
 async function load() {
+  if (!document.createElement('canvas').getContext('webgl2')) throw new Error('this browser has no WebGL, which the face finder needs');
   const [{ FaceLandmarker }, loader, binary] = await Promise.all([
     import('@mediapipe/tasks-vision'),
     import('@mediapipe/tasks-vision/vision_wasm_internal.js?url'),

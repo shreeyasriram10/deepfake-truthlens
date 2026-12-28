@@ -7,7 +7,7 @@ import { Notice, Page, Panel } from '@/components/common/ui';
 const HASH = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
 const endpoints = [
   { id: 'health', method: 'GET', path: '/api/health', desc: 'Which optional services this server has configured. Never returns their values.' },
-  { id: 'intel', method: 'GET', path: '/api/intel?topic=all', desc: 'Recent news (GDELT) and papers (arXiv). Topics: all, fraud, politics, voice, law. Limit: 20 requests a minute.' },
+  { id: 'intel', method: 'GET', path: '/api/intel?topic=all', desc: 'Recent news (GDELT, or Hacker News when GDELT is down) and papers (arXiv). Topics: all, fraud, politics, voice, law. Limit: 20 requests a minute.' },
   { id: 'seal', method: 'POST', path: '/api/reports', desc: 'Seal the SHA-256 hash of a report and get a verification ID back. Limit: 30 requests a minute.', body: { contentHash: HASH } },
   { id: 'verify', method: 'GET', path: '/api/reports?id=TL-0000', desc: 'Check a verification ID. Returns its issue time and the first 20 characters of the sealed hash. Limit: 60 requests a minute.' },
 ];

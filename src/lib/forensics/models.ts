@@ -15,6 +15,8 @@ export interface ModelSpec {
   /** 'sigmoid': one output, high means synthetic. 'softmax': use the class whose name matches fakeLabel. */
   output: 'sigmoid' | 'softmax';
   fakeLabel?: RegExp;
+  /** Resize the short side, then crop the centre, instead of trusting the published processor config. */
+  prepare?: { short: number; crop: number };
 }
 
 export const MODELS: ModelSpec[] = [
@@ -31,6 +33,8 @@ export const MODELS: ModelSpec[] = [
     published: '97.2% accuracy, 2.1% false positives. The model card marks these figures as unverified.',
     weakness: 'Not built to find small local edits in a genuine photo.',
     output: 'sigmoid',
+    // The published config resizes to 440 but leaves out the 384 crop that the network needs.
+    prepare: { short: 440, crop: 384 },
   },
   {
     key: 'face-deepfake-v2',

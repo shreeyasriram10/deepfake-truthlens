@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 
 interface Feed {
   fetchedAt: string;
+  newsSource: string | null;
   news: { title: string; url: string; source: string; country: string | null; seenAt: string }[];
   papers: { title: string; url: string; published: string; summary: string; authors: string[] }[];
   errors: { news: string | null; papers: string | null };
@@ -61,7 +62,8 @@ export function IntelPage() {
       {feed && (
         <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
           <Panel title="In the news" aside={<span className="text-sm text-muted-foreground">Updated {when(feed.fetchedAt)}</span>}>
-            {feed.errors.news && <Notice tone="warn">The news source (GDELT) did not respond: {feed.errors.news}. Try again in a minute.</Notice>}
+            {feed.errors.news && <Notice tone="warn">The news sources did not respond: {feed.errors.news}. Try again in a minute.</Notice>}
+            {feed.newsSource === 'Hacker News' && <p className="mb-3 text-sm text-muted-foreground">The main news source is down, so these are articles shared on Hacker News.</p>}
             <ul className="divide-y divide-white/10">
               {news.slice(0, shown).map((n) => (
                 <li key={n.url} className="py-3">

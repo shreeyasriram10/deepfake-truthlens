@@ -12,7 +12,7 @@ const unxml = (s = '') => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(
 const httpUrl = (u: unknown) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null);
 
 async function get(url: string) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(12_000), headers: { 'user-agent': 'TruthLensAI/2.0 (+https://github.com/shreeyasriram10/deepfake-truthlens)' } });
+  const r = await fetch(url, { signal: AbortSignal.timeout(9_000), headers: { 'user-agent': 'TruthLensAI/2.0 (+https://github.com/shreeyasriram10/deepfake-truthlens)' } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.text();
 }
@@ -40,18 +40,44 @@ export function parseArxiv(xml: string) {
   });
 }
 
+const PLAIN: Record<string, string> = { all: 'deepfake', fraud: 'deepfake scam', politics: 'deepfake election', voice: 'voice cloning', law: 'deepfake law' };
+
+/** Fallback: articles that people submitted to Hacker News in the last month, dated by submission. */
+export function parseHn(text: string): ReturnType<typeof parseGdelt> {
+  const seen = new Set<string>();
+  return ((JSON.parse(text).hits ?? []) as Record<string, string>[]).flatMap((h) => {
+    const url = httpUrl(h.url);
+    if (!url || !h.title || !h.created_at || seen.has(url)) return [];
+    seen.add(url);
+    return [{ title: unxml(h.title), url, source: new URL(url).hostname.replace(/^www\./, ''), country: null, seenAt: h.created_at }];
+  });
+}
+
+async function getNews(topic: string, gdelt: string) {
+  try {
+    return { via: 'GDELT', items: parseGdelt(await get(gdelt)) };
+  } catch (first) {
+    const since = Math.floor(Date.now() / 1000) - 30 * 86400;
+    try {
+      return { via: 'Hacker News', items: parseHn(await get(`https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(PLAIN[topic])}&tags=story&hitsPerPage=60&numericFilters=${encodeURIComponent(`created_at_i>${since}`)}`)) };
+    } catch {
+      throw first;
+    }
+  }
+}
+
 export async function GET(req: Request) {
   if (limited(req, 'intel', 20)) return tooMany();
   const q = new URL(req.url, 'http://local').searchParams;
   const topic = q.get('topic') ?? 'all';
   if (!Object.hasOwn(TOPICS, topic)) return json({ error: `Unknown topic. Use one of: ${Object.keys(TOPICS).join(', ')}.` }, 400);
   const gdelt = `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(`${TOPICS[topic]} sourcelang:english`)}&mode=artlist&maxrecords=75&timespan=1month&sort=datedesc&format=json`;
-  const arxiv = 'https://export.arxiv.org/api/query?search_query=abs:deepfake+AND+abs:detection&sortBy=submittedDate&sortOrder=descending&max_results=12';
-  const [n, p] = await Promise.allSettled([get(gdelt).then(parseGdelt), get(arxiv).then(parseArxiv)]);
+  const arxiv = 'https://export.arxiv.org/api/query?search_query=abs:deepfake+AND+%28cat:cs.CV+OR+cat:cs.SD+OR+cat:cs.CR+OR+cat:cs.MM%29&sortBy=submittedDate&sortOrder=descending&max_results=12';
+  const [n, p] = await Promise.allSettled([getNews(topic, gdelt), get(arxiv).then(parseArxiv)]);
   const why = (r: PromiseSettledResult<unknown>) => (r.status === 'rejected' ? String(r.reason?.message ?? r.reason).slice(0, 120) : null);
   const ok = n.status === 'fulfilled' && p.status === 'fulfilled';
   return json(
-    { fetchedAt: new Date().toISOString(), topic, news: n.status === 'fulfilled' ? n.value : [], papers: p.status === 'fulfilled' ? p.value : [], errors: { news: why(n), papers: why(p) } },
+    { fetchedAt: new Date().toISOString(), topic, newsSource: n.status === 'fulfilled' ? n.value.via : null, news: n.status === 'fulfilled' ? n.value.items : [], papers: p.status === 'fulfilled' ? p.value : [], errors: { news: why(n), papers: why(p) } },
     n.status === 'rejected' && p.status === 'rejected' ? 502 : 200,
     // GDELT allows about one request every five seconds, so let the CDN answer most visitors.
     { 'cache-control': ok ? 'public, s-maxage=1800, stale-while-revalidate=86400' : 'public, s-maxage=60' },

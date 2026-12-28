@@ -81,8 +81,15 @@ describe('/api/intel', () => {
     expect(j.news).toEqual([{ title: 'A & B', url: 'https://x.org/1', source: 'x.org', country: 'India', seenAt: '2026-12-20T10:15:00Z' }]);
     expect(j.papers[0]).toMatchObject({ title: 'T x', url: 'https://arxiv.org/abs/1', authors: ['N'] });
   });
+  it('falls back to Hacker News and says so', async () => {
+    const hn = JSON.stringify({ hits: [{ title: 'Story', url: 'https://www.z.org/a', created_at: '2026-12-20T00:00:00Z' }, { title: 'Ask', created_at: '2026-12-20T00:00:00Z' }] });
+    vi.stubGlobal('fetch', async (u: string) => (u.includes('gdelt') ? Promise.reject(new Error('down')) : new Response(u.includes('algolia') ? hn : xml)));
+    const j = await (await intel.GET(req('/api/intel'))).json();
+    expect(j.newsSource).toBe('Hacker News');
+    expect(j.news).toEqual([{ title: 'Story', url: 'https://www.z.org/a', source: 'z.org', country: null, seenAt: '2026-12-20T00:00:00Z' }]);
+  });
   it('reports a source that fails instead of inventing data', async () => {
-    vi.stubGlobal('fetch', async (u: string) => (u.includes('gdelt') ? new Response('Please limit requests', { status: 429 }) : new Response(xml)));
+    vi.stubGlobal('fetch', async (u: string) => (/gdelt|algolia/.test(u) ? new Response('Please limit requests', { status: 429 }) : new Response(xml)));
     const j = await (await intel.GET(req('/api/intel'))).json();
     expect(j.news).toEqual([]);
     expect(j.errors.news).toBe('HTTP 429');

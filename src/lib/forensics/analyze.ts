@@ -26,7 +26,7 @@ const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 function reason(e: unknown) {
   const m = msg(e);
   if (/fetch|network|load failed|connection/i.test(m)) return 'Could not download the model. Check your connection and run the analysis again.';
-  return `Did not finish: ${m.slice(0, 200)}`;
+  return `Did not finish: ${m.length > 160 ? `${m.slice(0, 160)}…` : m}`;
 }
 
 async function detect(spec: ModelSpec, inputs: ModelInput[], describe: (scores: number[]) => { score: number; detail: string }, opts: Options): Promise<{ result: ModelResult; scores: number[] | null }> {
