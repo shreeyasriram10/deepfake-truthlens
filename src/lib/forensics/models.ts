@@ -15,26 +15,28 @@ export interface ModelSpec {
   /** 'sigmoid': one output, high means synthetic. 'softmax': use the class whose name matches fakeLabel. */
   output: 'sigmoid' | 'softmax';
   fakeLabel?: RegExp;
-  /** Resize the short side, then crop the centre, instead of trusting the published processor config. */
-  prepare?: { short: number; crop: number };
+  /** Explicit preprocessing: resize the short side, crop the centre, then normalise. */
+  prepare?: { short: number; crop: number; mean: number[]; std: number[] };
 }
 
 export const MODELS: ModelSpec[] = [
+  // Do not use onnx-community/CommunityForensics-DeepfakeDet-ViT-ONNX. It was converted from the
+  // author's old weights, which had the wrong head and layer size (see the CHANGELOG in this repo).
   {
     key: 'community-forensics',
     name: 'Community Forensics ViT-S',
-    repo: 'onnx-community/CommunityForensics-DeepfakeDet-ViT-ONNX',
-    revision: 'main',
+    repo: 'buildborderless/CommunityForensics-DeepfakeDet-ViT',
+    revision: 'ac6ee457bea904a373065754107451793b56db00',
     license: 'MIT',
     kind: 'image',
-    dtype: 'q8',
-    sizeMB: 37,
+    // Full precision, because the author reports that quantised versions can drift by 10 to 70 points.
+    dtype: 'fp32',
+    sizeMB: 87,
     detects: 'Whole-image AI generation',
-    published: '97.2% accuracy, 2.1% false positives. The model card marks these figures as unverified.',
+    published: 'Its author has not published accuracy figures for the corrected 2026 weights used here.',
     weakness: 'Not built to find small local edits in a genuine photo.',
     output: 'sigmoid',
-    // The published config resizes to 440 but leaves out the 384 crop that the network needs.
-    prepare: { short: 440, crop: 384 },
+    prepare: { short: 440, crop: 384, mean: [0.48145466, 0.4578275, 0.40821073], std: [0.26862954, 0.26130258, 0.27577711] },
   },
   {
     key: 'face-deepfake-v2',
@@ -74,7 +76,7 @@ export const modelsFor = (kind: MediaKind): ModelSpec[] =>
 export const modelByKey = (key: string) => MODELS.find((m) => m.key === key)!;
 
 export function resultFor(spec: ModelSpec, r: Pick<ModelResult, 'status' | 'detail' | 'score' | 'ms'>): ModelResult {
-  return { key: spec.key, name: spec.name, repo: spec.repo, version: `${spec.revision} (${spec.dtype})`, license: spec.license, detects: spec.detects, ...r };
+  return { key: spec.key, name: spec.name, repo: spec.repo, version: `${spec.revision.slice(0, 12)} (${spec.dtype})`, license: spec.license, detects: spec.detects, ...r };
 }
 
 export type ModelInput = { type: 'image'; data: Uint8ClampedArray; width: number; height: number } | { type: 'audio'; data: Float32Array };

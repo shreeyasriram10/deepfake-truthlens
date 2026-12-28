@@ -13,7 +13,7 @@ function load(spec: any, onProgress: (p: { model: string; loaded: number; total:
     };
     const opts = { revision: spec.revision, dtype: spec.dtype, device: 'wasm' as const, progress_callback };
     const Model = spec.kind === 'voice' ? AutoModelForAudioClassification : AutoModelForImageClassification;
-    hit = Promise.all([Model.from_pretrained(spec.repo, opts), AutoProcessor.from_pretrained(spec.repo, { revision: spec.revision })]).then(([model, processor]) => ({ model, processor }));
+    hit = Promise.all([Model.from_pretrained(spec.repo, opts), spec.prepare ? null : AutoProcessor.from_pretrained(spec.repo, { revision: spec.revision })]).then(([model, processor]) => ({ model, processor }));
     cache.set(spec.key, hit);
     hit.catch(() => cache.delete(spec.key));
   }
@@ -33,14 +33,11 @@ function fakeProbability(logits: number[], spec: any, id2label: Record<string, s
   return exp[at] / sum;
 }
 
-async function cropAndNormalise(img: RawImage, { short, crop }: { short: number; crop: number }, processor: any) {
+async function cropAndNormalise(img: RawImage, { short, crop, mean, std }: { short: number; crop: number; mean: number[]; std: number[] }) {
   const s = short / Math.min(img.width, img.height);
   const fit = await img.resize(Math.max(crop, Math.round(img.width * s)), Math.max(crop, Math.round(img.height * s)), { resample: 3 } as any);
   const x0 = (fit.width - crop) >> 1;
   const y0 = (fit.height - crop) >> 1;
-  const cfg = processor.image_processor ?? processor;
-  const [mean, std] = [cfg.image_mean, cfg.image_std];
-  if (mean?.length !== 3 || std?.length !== 3) throw new Error('The model does not publish its normalisation values');
   const out = new Float32Array(3 * crop * crop);
   for (let y = 0; y < crop; y++)
     for (let x = 0; x < crop; x++) {
@@ -56,7 +53,7 @@ self.onmessage = async ({ data: { id, spec, inputs } }: MessageEvent) => {
     const scores: number[] = [];
     for (const input of inputs) {
       const image = input.type === 'image' ? new RawImage(input.data, input.width, input.height, 4).rgb() : null;
-      const prepared = !image ? await processor(input.data) : spec.prepare ? await cropAndNormalise(image, spec.prepare, processor) : await processor(image);
+      const prepared = !image ? await processor(input.data) : spec.prepare ? await cropAndNormalise(image, spec.prepare) : await processor(image);
       const { logits } = await model(prepared);
       const p = fakeProbability(Array.from(logits.data as Float32Array), spec, model.config.id2label);
       if (!Number.isFinite(p)) throw new Error('The model returned an invalid number');
