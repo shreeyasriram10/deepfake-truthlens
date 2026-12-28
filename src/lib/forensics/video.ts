@@ -63,7 +63,7 @@ export async function sampleFrames(v: HTMLVideoElement, count: number, onFrame: 
   for (let i = 0; i < count; i++) {
     const t = ((i + 0.5) / count) * v.duration;
     await seek(v, t);
-    const { canvas, ctx } = drawScaled(v, v.videoWidth, v.videoHeight, 640);
+    const { canvas, ctx } = drawScaled(v, v.videoWidth, v.videoHeight, 960);
     const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const luma = toLuma(img);
     let diff: number | undefined;

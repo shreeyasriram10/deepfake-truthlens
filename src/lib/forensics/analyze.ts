@@ -11,6 +11,9 @@ import { classify, limitationsFor, nextStepsFor } from './verdict';
 
 export const ENGINE = 'truthlens-engine 2.0.0';
 
+/** The image detector works at 440 pixels. Smaller pictures must be enlarged, which has produced false alarms. */
+export const MIN_SIDE = 440;
+
 export interface Stage {
   label: string;
   /** 0 to 1 when the stage can be measured. Never estimated. */
@@ -130,6 +133,7 @@ async function analyzeImage(a: Analysis, file: File, type: string, opts: Options
     stage(`Loading ${general.name}`);
     const whole = drawScaled(bmp, bmp.width, bmp.height, 1600);
     const { result } = await detect(general, [asInput(whole.ctx.getImageData(0, 0, whole.canvas.width, whole.canvas.height))], ([s]) => ({ score: s, detail: `Scored the whole image ${pct(s)} synthetic.` }), opts);
+    if (Math.min(bmp.width, bmp.height) < MIN_SIDE) Object.assign(result, { weight: 'none', caveat: `the picture is only ${Math.min(bmp.width, bmp.height)} pixels on its short side, and scores below ${MIN_SIDE} pixels are unreliable` });
     a.models.push(result);
 
     stage('Looking for faces');
@@ -188,6 +192,7 @@ async function analyzeVideo(a: Analysis, file: File, opts: Options, stage: SetSt
   try {
     Object.assign(a.file, { width: v.videoWidth, height: v.videoHeight, duration: v.duration });
     a.metadata.flags.push({ level: 'info', text: 'Video container tags are not read. Dimensions and duration come from decoding the file.' });
+    const tiny = Math.min(v.videoWidth, v.videoHeight) < MIN_SIDE;
     const count = Math.max(4, Math.min(24, Math.round(v.duration * 2)));
     const { points, frames } = await sampleFrames(v, count, (i, n) => stage(`Extracting frame ${i} of ${n}`, i / n));
     a.timeline = points;
@@ -217,6 +222,7 @@ async function analyzeVideo(a: Analysis, file: File, opts: Options, stage: SetSt
         },
         opts,
       );
+      if (tiny) Object.assign(result, { weight: 'none', caveat: `the video is only ${Math.min(v.videoWidth, v.videoHeight)} pixels on its short side, and scores below ${MIN_SIDE} pixels are unreliable` });
       a.models.push(result);
       scores?.forEach((s, k) => (a.timeline[idx[k]].modelScore = s));
     } else a.models = skipped([spec], 'AI detectors were switched off for this analysis.');

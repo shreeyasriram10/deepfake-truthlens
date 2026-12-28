@@ -142,6 +142,20 @@ describe('results', () => {
     [[0.95, 0.5], 'potentially_manipulated'],
     [[0.05, 0.5], 'inconclusive'],
   ])('scores %j give %s', (s, want) => expect(classify({ ...base, models: s.map((x) => model(x)) }).classification).toBe(want));
+  it('a low voice score never clears a recording, but a high one still counts', () => {
+    const voice = (s: number) => ({ ...model(s), weight: 'high-only' as const, caveat: 'it misses new voices' });
+    const low = classify({ ...base, models: [voice(0.06)] });
+    expect(low.classification).toBe('inconclusive');
+    expect(low.reasons[0]).toContain('it misses new voices');
+    expect(trustScore({ ...base, models: [voice(0.06)] })).toBeNull();
+    expect(classify({ ...base, models: [voice(0.97)] }).classification).toBe('potentially_manipulated');
+    expect(classify({ ...base, models: [model(0.1), voice(0.06)] }).classification).toBe('no_manipulation_detected');
+  });
+  it('scores from tiny pictures never decide a result', () => {
+    const tiny = (s: number) => ({ ...model(s), weight: 'none' as const, caveat: 'it is tiny' });
+    expect(classify({ ...base, models: [tiny(0.99)] }).classification).toBe('inconclusive');
+    expect(classify({ ...base, models: [tiny(0.01)] }).classification).toBe('inconclusive');
+  });
   it('evidence in the file outranks a low score', () => {
     expect(classify({ ...base, models: [model(0.02)], provenance: prov({ status: 'invalid' }) }).classification).toBe('potentially_manipulated');
     expect(classify({ ...base, models: [], metadata: { entries: [], flags: [], aiGeneratorNamed: 'Midjourney' } }).classification).toBe('potentially_manipulated');

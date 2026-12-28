@@ -225,7 +225,7 @@ export async function reportPdf(r: ReportFile, analyses: Analysis[]): Promise<Bl
 
     heading('Detection models');
     for (const m of a.models) {
-      row(m.name, `${m.status === 'completed' ? `${(m.score! * 100).toFixed(1)}% synthetic. ` : `${m.status === 'skipped' ? 'Not run. ' : 'Failed. '}`}${m.detail}`);
+      row(m.name, `${m.status === 'completed' ? `${(m.score! * 100).toFixed(1)}% synthetic. ${m.caveat ? `Note: ${m.caveat}. ` : ''}` : `${m.status === 'skipped' ? 'Not run. ' : 'Failed. '}`}${m.detail}`);
       row('', `${m.repo}, version ${m.version}, ${m.license}`);
     }
     row('Method', `A score of ${THRESHOLDS.high * 100}% or more counts as potentially manipulated, and ${THRESHOLDS.low * 100}% or less as nothing detected. Anything between, or detectors that disagree, is inconclusive. Signed or embedded declarations in the file take priority.`);

@@ -28,6 +28,10 @@ export interface ModelResult {
   score?: number;
   detail: string;
   ms?: number;
+  /** 'high-only': a low score says nothing. 'none': too unreliable here to affect the result. Default: both ends count. */
+  weight?: 'high-only' | 'none';
+  /** Why the weight is reduced, in words for the reader. */
+  caveat?: string;
 }
 
 export type ProvenanceStatus = 'valid' | 'valid_untrusted' | 'invalid' | 'missing' | 'unsupported' | 'error';

@@ -7,11 +7,13 @@ export interface ModelSpec {
   revision: string;
   license: string;
   kind: 'image' | 'face' | 'voice';
-  dtype: 'q8' | 'q4' | 'fp16';
+  dtype: 'q4' | 'fp16';
   sizeMB: number;
   detects: string;
   published: string;
   weakness: string;
+  /** Set when testing showed that a low score cannot be trusted. */
+  lowIsMeaningless?: string;
   /** For models with named classes: which one means synthetic. */
   fakeLabel?: RegExp;
   /** A bare ONNX file with one logit. Preprocessing: resize the short side, crop the centre, normalise. */
@@ -57,12 +59,13 @@ export const MODELS: ModelSpec[] = [
     revision: 'a93d93c25ac3f96e57fafc45895dc03a9ca11b6b',
     license: 'Apache-2.0',
     kind: 'voice',
-    dtype: 'q8',
-    sizeMB: 51,
+    dtype: 'fp16',
+    sizeMB: 47,
     detects: 'Synthetic English speech',
-    published: '16.7% average equal error rate across five public test sets, reported by its author.',
-    weakness: 'English only. Misses many commercial voice generators at the default threshold.',
+    published: '16.7% average equal error rate across five public test sets, reported by its author. In a small check for this project, it caught two older synthesizers, wrongly flagged none of 10 real speakers, and missed every ElevenLabs v3 and Kokoro sample.',
+    weakness: 'English only. It misses current voice generators, so a low score means nothing.',
     fakeLabel: /fake/i,
+    lowIsMeaningless: 'this detector misses current voice generators, so a low score is not evidence that a voice is real',
   },
 ];
 
@@ -72,7 +75,9 @@ export const modelsFor = (kind: MediaKind): ModelSpec[] =>
 export const modelByKey = (key: string) => MODELS.find((m) => m.key === key)!;
 
 export function resultFor(spec: ModelSpec, r: Pick<ModelResult, 'status' | 'detail' | 'score' | 'ms'>): ModelResult {
-  return { key: spec.key, name: spec.name, repo: spec.repo, version: `${spec.revision.slice(0, 12)} (${spec.dtype})`, license: spec.license, detects: spec.detects, ...r };
+  const reduced = spec.lowIsMeaningless ? { weight: 'high-only' as const, caveat: spec.lowIsMeaningless } : {};
+  return {
+    ...reduced, key: spec.key, name: spec.name, repo: spec.repo, version: `${spec.revision.slice(0, 12)} (${spec.dtype})`, license: spec.license, detects: spec.detects, ...r };
 }
 
 export type ModelInput = { type: 'image'; data: Uint8ClampedArray; width: number; height: number } | { type: 'audio'; data: Float32Array };

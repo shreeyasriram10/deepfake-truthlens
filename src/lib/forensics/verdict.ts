@@ -4,13 +4,15 @@ import type { Analysis, Classification, MediaKind, MetadataResult, ModelResult, 
 export const THRESHOLDS = { high: 0.85, low: 0.3 };
 
 type Input = { models: ModelResult[]; provenance: ProvenanceResult; metadata: MetadataResult };
+const note = (m: ModelResult) => `${m.name} scored it ${pct(m.score!)} synthetic, but ${m.caveat}.`;
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 
 /** Declared or signed evidence first, then models. Pixel measurements never decide a result. */
 export function classify({ models, provenance, metadata }: Input): { classification: Classification; reasons: string[] } {
   const done = models.filter((m) => m.status === 'completed' && m.score !== undefined);
-  const high = done.filter((m) => m.score! >= THRESHOLDS.high);
-  const low = done.filter((m) => m.score! <= THRESHOLDS.low);
+  const high = done.filter((m) => m.score! >= THRESHOLDS.high && m.weight !== 'none');
+  const low = done.filter((m) => m.score! <= THRESHOLDS.low && !m.weight);
+  const discounted = done.filter((m) => !high.includes(m) && !low.includes(m) && m.caveat);
   const reasons: string[] = [];
 
   if (provenance.status === 'invalid') reasons.push('Its Content Credentials fail validation, so the file changed after it was signed.');
@@ -28,10 +30,10 @@ export function classify({ models, provenance, metadata }: Input): { classificat
     return { classification: 'inconclusive', reasons: [`The detectors disagree: ${done.map((m) => `${m.name} ${pct(m.score!)}`).join(', ')}. They look for different things, so read each one separately.`] };
   }
   if (high.length) return { classification: 'potentially_manipulated', reasons: high.map((m) => `${m.name} scored it ${pct(m.score!)} synthetic, above the ${pct(THRESHOLDS.high)} threshold.`) };
-  if (low.length === done.length) {
-    return { classification: 'no_manipulation_detected', reasons: [...low.map((m) => `${m.name} scored it ${pct(m.score!)} synthetic, below the ${pct(THRESHOLDS.low)} threshold.`), 'This does not prove the file is authentic.'] };
+  if (low.length && low.length + discounted.length === done.length && discounted.every((m) => m.score! <= THRESHOLDS.low)) {
+    return { classification: 'no_manipulation_detected', reasons: [...low.map((m) => `${m.name} scored it ${pct(m.score!)} synthetic, below the ${pct(THRESHOLDS.low)} threshold.`), ...discounted.map(note), 'This does not prove the file is authentic.'] };
   }
-  return { classification: 'inconclusive', reasons: done.map((m) => `${m.name} scored it ${pct(m.score!)} synthetic${m.score! > THRESHOLDS.low && m.score! < THRESHOLDS.high ? ', which is between the two thresholds' : ''}.`) };
+  return { classification: 'inconclusive', reasons: done.map((m) => discounted.includes(m) ? note(m) : `${m.name} scored it ${pct(m.score!)} synthetic${m.score! > THRESHOLDS.low && m.score! < THRESHOLDS.high ? ', which is between the two thresholds' : ''}.`) };
 }
 
 export interface TrustFactor {
@@ -42,7 +44,8 @@ export interface TrustFactor {
 /** Transparent sum of evidence, starting from 50. Null when there is nothing to base it on. */
 export function trustScore(a: Input): { score: number; factors: TrustFactor[] } | null {
   const f: TrustFactor[] = [];
-  for (const m of a.models) if (m.status === 'completed' && m.score !== undefined) f.push({ label: `${m.name}: ${pct(m.score)} synthetic`, points: Math.round((0.5 - m.score) * 60) });
+  for (const m of a.models)
+    if (m.status === 'completed' && m.score !== undefined && (!m.weight || (m.weight === 'high-only' && m.score >= THRESHOLDS.high))) f.push({ label: `${m.name}: ${pct(m.score)} synthetic`, points: Math.round((0.5 - m.score) * 60) });
   const s = a.provenance.status;
   if (s === 'valid') f.push({ label: 'Valid Content Credentials from a trusted signer', points: 20 });
   if (s === 'valid_untrusted') f.push({ label: 'Content Credentials intact, signer not confirmed', points: 5 });

@@ -23,7 +23,7 @@ interface Job {
 const SAMPLES = [
   { file: 'signed-photo.jpg', label: 'Signed photo', note: 'Has intact Content Credentials' },
   { file: 'tampered-photo.jpg', label: 'Tampered photo', note: 'Changed after it was signed' },
-  { file: 'earth-apollo17.jpg', label: 'Apollo 17 photo', note: 'Genuine NASA photograph' },
+  { file: 'earth-apollo17.jpg', label: 'Apollo 17 photo', note: 'A genuine but very small NASA picture' },
 ];
 
 async function fetchMedia(url: string): Promise<File> {

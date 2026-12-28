@@ -5,8 +5,8 @@ import { THRESHOLDS } from '@/lib/forensics/verdict';
 
 const rules = [
   ['Potentially manipulated', `The file’s own signed or embedded data says it was generated or changed, or a detector scores ${THRESHOLDS.high * 100}% or higher and none contradicts it.`],
-  ['No manipulation detected by available checks', `Every detector that ran scores ${THRESHOLDS.low * 100}% or lower, and nothing in the file says otherwise.`],
-  ['Inconclusive', 'Detectors disagree, a score falls between the two thresholds, or no detector finished.'],
+  ['No manipulation detected by available checks', `Every detector that ran scores ${THRESHOLDS.low * 100}% or lower, and nothing in the file says otherwise. A low score from the voice detector never counts, because it misses current voice generators.`],
+  ['Inconclusive', 'Detectors disagree, a score falls between the two thresholds, the picture is under 440 pixels on its short side, or no detector finished.'],
 ];
 
 export function AboutPage() {

@@ -18,7 +18,7 @@ export function answer(q: string, a: Analysis): string {
   if (/next|should i|recommend|verify/.test(t)) return a.nextSteps.map((s, i) => `${i + 1}. ${s}`).join('\n');
   if (/agree|disagree|consensus|conflict|detector|model/.test(t)) {
     if (!done.length) return `No detector finished.\n\n${others.map((m) => `• ${m.name}: ${m.detail}`).join('\n')}`;
-    const list = done.map((m) => `• ${m.name} (${m.detects.toLowerCase()}): ${pct(m.score!)} synthetic`).join('\n');
+    const list = done.map((m) => `• ${m.name} (${m.detects.toLowerCase()}): ${pct(m.score!)} synthetic${m.caveat ? ` (${m.caveat})` : ''}`).join('\n');
     const hi = done.some((m) => m.score! >= THRESHOLDS.high);
     const lo = done.some((m) => m.score! <= THRESHOLDS.low);
     const verdict = done.length < 2 ? 'Only one detector finished, so there is nothing to compare it with.' : hi && lo ? 'They disagree. Each one was trained to find something different, so this can happen without either being broken.' : 'They do not contradict each other.';

@@ -42,6 +42,7 @@ function Models({ a }: { a: Analysis }) {
                 </div>
               )}
               <p className="mt-2 text-sm text-muted-foreground">{m.detail}</p>
+              {m.status === 'completed' && m.caveat && !(m.weight === 'high-only' && m.score! >= THRESHOLDS.high) && <p className="mt-1 text-sm text-amber-300">Not counted: {m.caveat}.</p>}
               <details className="mt-1 text-sm text-muted-foreground">
                 <summary className="cursor-pointer text-cyan-glow">About this detector</summary>
                 <p className="mt-1.5 break-words">
