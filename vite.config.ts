@@ -45,6 +45,6 @@ export default defineConfig(({ mode }) => {
       chunkSizeWarningLimit: 1200,
       rollupOptions: { output: { manualChunks: { three: ['three', '@react-three/fiber', '@react-three/drei'], motion: ['framer-motion'], router: ['react-router-dom'] } } },
     },
-    optimizeDeps: { exclude: ['@contentauth/c2pa-web', '@huggingface/transformers'] },
+    optimizeDeps: { include: ['onnxruntime-web/wasm'], exclude: ['@contentauth/c2pa-web', '@huggingface/transformers'] },
   };
 });
