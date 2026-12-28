@@ -21,7 +21,7 @@ export function StatusPage() {
       )
       .catch(() => setServer([{ label: 'TruthLens API', ok: false, text: 'Not responding. Analysis in this browser still works.' }]));
     MODELS.forEach((m) =>
-      fetch(`https://huggingface.co/${m.repo}/resolve/${m.revision}/config.json`)
+      fetch(`https://huggingface.co/${m.repo}/resolve/${m.revision}/${m.plain?.file ?? 'config.json'}`, { method: 'HEAD' })
         .then((r) => setModels((x) => ({ ...x, [m.key]: r.ok })))
         .catch(() => setModels((x) => ({ ...x, [m.key]: false }))),
     );

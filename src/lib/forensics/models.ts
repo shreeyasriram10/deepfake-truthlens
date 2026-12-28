@@ -7,42 +7,40 @@ export interface ModelSpec {
   revision: string;
   license: string;
   kind: 'image' | 'face' | 'voice';
-  dtype: 'q8' | 'q4' | 'fp32';
+  dtype: 'q8' | 'q4' | 'fp16';
   sizeMB: number;
   detects: string;
   published: string;
   weakness: string;
-  /** 'sigmoid': one output, high means synthetic. 'softmax': use the class whose name matches fakeLabel. */
-  output: 'sigmoid' | 'softmax';
+  /** For models with named classes: which one means synthetic. */
   fakeLabel?: RegExp;
-  /** Explicit preprocessing: resize the short side, crop the centre, then normalise. */
-  prepare?: { short: number; crop: number; mean: number[]; std: number[] };
+  /** A bare ONNX file with one logit. Preprocessing: resize the short side, crop the centre, normalise. */
+  plain?: { file: string; short: number; crop: number; mean: number[]; std: number[] };
 }
 
 export const MODELS: ModelSpec[] = [
-  // Do not use onnx-community/CommunityForensics-DeepfakeDet-ViT-ONNX. It was converted from the
-  // author's old weights, which had the wrong head and layer size (see the CHANGELOG in this repo).
+  // Checked and rejected on 28 Dec 2026:
+  //  - onnx-community/CommunityForensics-DeepfakeDet-ViT-ONNX: converted from faulty weights, two outputs instead of one.
+  //  - buildborderless/CommunityForensics-DeepfakeDet-ViT: correct, but missed far more current generators than Detectra.
   {
-    key: 'community-forensics',
-    name: 'Community Forensics ViT-S',
-    repo: 'buildborderless/CommunityForensics-DeepfakeDet-ViT',
-    revision: 'ac6ee457bea904a373065754107451793b56db00',
+    key: 'detectra',
+    name: 'Detectra v3',
+    repo: 'Vontra/detectra-v1',
+    revision: '2bbc31161daa46932e05ee6f96e7016ee817bbde',
     license: 'MIT',
     kind: 'image',
-    // Full precision, because the author reports that quantised versions can drift by 10 to 70 points.
-    dtype: 'fp32',
-    sizeMB: 87,
+    dtype: 'fp16',
+    sizeMB: 44,
     detects: 'Whole-image AI generation',
-    published: 'Its author has not published accuracy figures for the corrected 2026 weights used here.',
+    published: '97.0% balanced accuracy on the WildRF test set, reported by its author. In a small check for this project, it caught 43 of 54 images labelled AI-generated on Wikimedia Commons and flagged none of 34 camera photos.',
     weakness: 'Not built to find small local edits in a genuine photo.',
-    output: 'sigmoid',
-    prepare: { short: 440, crop: 384, mean: [0.48145466, 0.4578275, 0.40821073], std: [0.26862954, 0.26130258, 0.27577711] },
+    plain: { file: 'model.onnx', short: 440, crop: 384, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225] },
   },
   {
     key: 'face-deepfake-v2',
     name: 'Deep-Fake-Detector v2',
     repo: 'onnx-community/Deep-Fake-Detector-v2-Model-ONNX',
-    revision: 'main',
+    revision: '4ea3d66dfb1bedca29727c6a0c6fa061d5f3f9c9',
     license: 'Apache-2.0',
     kind: 'face',
     dtype: 'q4',
@@ -50,14 +48,13 @@ export const MODELS: ModelSpec[] = [
     detects: 'Synthetic or swapped faces',
     published: '92.1% accuracy on 56,001 images, reported by its author.',
     weakness: 'Trained on one dataset. Its own card warns that it may not carry over to others.',
-    output: 'softmax',
     fakeLabel: /fake/i,
   },
   {
     key: 'voice-guard-tiny',
     name: 'Voice Deepfake Guard Tiny',
     repo: 'Tamarillo/voice-deepfake-guard-tiny-en',
-    revision: 'main',
+    revision: 'a93d93c25ac3f96e57fafc45895dc03a9ca11b6b',
     license: 'Apache-2.0',
     kind: 'voice',
     dtype: 'q8',
@@ -65,7 +62,6 @@ export const MODELS: ModelSpec[] = [
     detects: 'Synthetic English speech',
     published: '16.7% average equal error rate across five public test sets, reported by its author.',
     weakness: 'English only. Misses many commercial voice generators at the default threshold.',
-    output: 'softmax',
     fakeLabel: /fake/i,
   },
 ];

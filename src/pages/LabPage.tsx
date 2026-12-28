@@ -9,7 +9,7 @@ import { modelByKey, runModel } from '@/lib/forensics/models';
 import { THRESHOLDS } from '@/lib/forensics/verdict';
 import { download, toCsv } from '@/lib/report';
 
-const spec = modelByKey('community-forensics');
+const spec = modelByKey('detectra');
 const pct = (n: number | null) => (n === null ? 'n/a' : `${(n * 100).toFixed(1)}%`);
 const input = (c: HTMLCanvasElement) => {
   const d = c.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, c.width, c.height);

@@ -126,7 +126,7 @@ async function analyzeImage(a: Analysis, file: File, type: string, opts: Options
       a.models = skipped(modelsFor('image'), 'AI detectors were switched off for this analysis.');
       return;
     }
-    const [general, face] = [modelByKey('community-forensics'), modelByKey('face-deepfake-v2')];
+    const [general, face] = [modelByKey('detectra'), modelByKey('face-deepfake-v2')];
     stage(`Loading ${general.name}`);
     const whole = drawScaled(bmp, bmp.width, bmp.height, 1600);
     const { result } = await detect(general, [asInput(whole.ctx.getImageData(0, 0, whole.canvas.width, whole.canvas.height))], ([s]) => ({ score: s, detail: `Scored the whole image ${pct(s)} synthetic.` }), opts);
@@ -203,7 +203,7 @@ async function analyzeVideo(a: Analysis, file: File, opts: Options, stage: SetSt
     const audible = pcm ? pcm.samples.some((x) => Math.abs(x) > 0.002) : null;
     a.measurements = videoMeasurements(points, audible);
 
-    const spec = modelByKey('community-forensics');
+    const spec = modelByKey('detectra');
     if (opts.runModels) {
       const every = Math.ceil(frames.length / 8);
       const idx = frames.map((_, i) => i).filter((i) => i % every === 0);
