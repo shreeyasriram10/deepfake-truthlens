@@ -6,8 +6,8 @@ export interface ModelSpec {
   repo: string;
   revision: string;
   license: string;
-  kind: 'image' | 'face' | 'voice';
-  dtype: 'q4' | 'fp16';
+  kind: 'image' | 'voice';
+  dtype: 'fp16';
   sizeMB: number;
   detects: string;
   published: string;
@@ -24,6 +24,7 @@ export const MODELS: ModelSpec[] = [
   // Checked and rejected on 28 Dec 2026:
   //  - onnx-community/CommunityForensics-DeepfakeDet-ViT-ONNX: converted from faulty weights, two outputs instead of one.
   //  - buildborderless/CommunityForensics-DeepfakeDet-ViT: correct, but missed far more current generators than Detectra.
+  //  - onnx-community/Deep-Fake-Detector-v2-Model-ONNX: could not separate faces. Real portraits scored 12 to 74%, AI faces 24 to 68%.
   {
     key: 'detectra',
     name: 'Detectra v3',
@@ -37,20 +38,6 @@ export const MODELS: ModelSpec[] = [
     published: '97.0% balanced accuracy on the WildRF test set, reported by its author. In a small check for this project, it caught 43 of 54 images labelled AI-generated on Wikimedia Commons and flagged none of 34 camera photos.',
     weakness: 'Not built to find small local edits in a genuine photo.',
     plain: { file: 'model.onnx', short: 440, crop: 384, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225] },
-  },
-  {
-    key: 'face-deepfake-v2',
-    name: 'Deep-Fake-Detector v2',
-    repo: 'onnx-community/Deep-Fake-Detector-v2-Model-ONNX',
-    revision: '4ea3d66dfb1bedca29727c6a0c6fa061d5f3f9c9',
-    license: 'Apache-2.0',
-    kind: 'face',
-    dtype: 'q4',
-    sizeMB: 57,
-    detects: 'Synthetic or swapped faces',
-    published: '92.1% accuracy on 56,001 images, reported by its author.',
-    weakness: 'Trained on one dataset. Its own card warns that it may not carry over to others.',
-    fakeLabel: /fake/i,
   },
   {
     key: 'voice-guard-tiny',
@@ -69,8 +56,7 @@ export const MODELS: ModelSpec[] = [
   },
 ];
 
-export const modelsFor = (kind: MediaKind): ModelSpec[] =>
-  MODELS.filter((m) => (kind === 'image' ? m.kind !== 'voice' : kind === 'audio' ? m.kind === 'voice' : m.kind !== 'face'));
+export const modelsFor = (kind: MediaKind): ModelSpec[] => MODELS.filter((m) => kind === 'video' || (kind === 'audio') === (m.kind === 'voice'));
 
 export const modelByKey = (key: string) => MODELS.find((m) => m.key === key)!;
 

@@ -129,7 +129,7 @@ async function analyzeImage(a: Analysis, file: File, type: string, opts: Options
       a.models = skipped(modelsFor('image'), 'AI detectors were switched off for this analysis.');
       return;
     }
-    const [general, face] = [modelByKey('detectra'), modelByKey('face-deepfake-v2')];
+    const general = modelByKey('detectra');
     stage(`Loading ${general.name}`);
     const whole = drawScaled(bmp, bmp.width, bmp.height, 1600);
     const { result } = await detect(general, [asInput(whole.ctx.getImageData(0, 0, whole.canvas.width, whole.canvas.height))], ([s]) => ({ score: s, detail: `Scored the whole image ${pct(s)} synthetic.` }), opts);
@@ -139,16 +139,11 @@ async function analyzeImage(a: Analysis, file: File, type: string, opts: Options
     stage('Looking for faces');
     try {
       const { findFaces } = await import('./face');
-      const { crops, overlay } = await findFaces(f.preview);
-      a.faces = crops.length;
-      if (overlay) a.artifacts.push({ key: 'faces', label: 'Face landmarks', caption: `${crops.length} face${crops.length > 1 ? 's' : ''} found. Each one is cropped and scored on its own.`, dataUrl: overlay });
-      if (!crops.length) a.models.push(...skipped([face], 'No face was found, and this detector only works on faces.'));
-      else {
-        const r = await detect(face, crops.map(asInput), (s) => ({ score: Math.max(...s), detail: `Highest score across ${s.length} face${s.length > 1 ? 's' : ''}: ${s.map(pct).join(', ')}.` }), opts);
-        a.models.push(r.result);
-      }
+      const { count, overlay } = await findFaces(f.preview);
+      a.faces = count;
+      if (overlay) a.artifacts.push({ key: 'faces', label: 'Face landmarks', caption: `${count} face${count > 1 ? 's' : ''} found. This shows where they are. TruthLens has no reliable face-swap detector yet.`, dataUrl: overlay });
     } catch (e) {
-      a.models.push(resultFor(face, { status: 'failed', detail: `Face detection is unavailable. ${reason(e)}` }));
+      a.warnings.push(`Faces could not be located: ${msg(e).slice(0, 160)}.`);
     }
   } finally {
     bmp.close();
@@ -222,6 +217,8 @@ async function analyzeVideo(a: Analysis, file: File, opts: Options, stage: SetSt
         },
         opts,
       );
+      // In testing, OpenAI Sora clips scored 5% and 16%, so only a high score means anything here.
+      Object.assign(result, { weight: 'high-only', caveat: 'this image detector misses AI-generated video, so a low score is not evidence that a video is real' });
       if (tiny) Object.assign(result, { weight: 'none', caveat: `the video is only ${Math.min(v.videoWidth, v.videoHeight)} pixels on its short side, and scores below ${MIN_SIDE} pixels are unreliable` });
       a.models.push(result);
       scores?.forEach((s, k) => (a.timeline[idx[k]].modelScore = s));

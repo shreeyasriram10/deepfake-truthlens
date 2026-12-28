@@ -1,114 +1,75 @@
-# Deepfake TruthLens
+# TruthLens AI
 
-A front-end prototype for a deepfake-detection product: upload flow, analysis report and API docs page, built with React, TypeScript and Three.js.
+Checks images, video and audio for signs of AI generation and manipulation, **inside the visitor's browser**. Files are never uploaded.
 
-![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-r185-000000?style=flat-square&logo=threedotjs&logoColor=white)
+**Live site:** https://deepfake-truthlens-ecru.vercel.app/
 
-**Live demo:** https://deepfake-truthlens-ecru.vercel.app/
+> A result is an automated opinion, not proof. See [what it cannot do](#known-limits).
 
-> **Prototype status:** there is no detection model in this repository. Uploads are not sent anywhere or analysed. The progress bar is animated with timers, and the verdict, charts, heatmaps and case-study numbers are hard-coded demo data. Treat this as a UI/UX concept for a detection service, not a working detector.
+## What it does
 
-## Overview
-
-AI-generated images, cloned voices and face-swapped videos are now cheap to produce and hard to spot by eye. TruthLens explores what a consumer- or newsroom-facing verification tool could look like: drop in a file, watch it get "analysed", then read an explainable report covering visual artefacts, voice signals and a frame timeline.
-
-The project focuses on the front end: page structure, data visualisation, motion and 3D. It's designed so a real inference backend could be connected later.
-
-## What's implemented
-
-| Area | Status |
+| Area | How it works |
 | --- | --- |
-| Landing page with hero, feature grid, stats, case studies, 3D showcase and CTA | Implemented (static content) |
-| Upload demo: media-type selector (image / video / audio / document), drag-and-drop or file picker | Implemented. Reads the file name only; the file is not processed |
-| Upload + "processing" progress | Simulated with `setInterval` and random increments |
-| Verdict and report page (`/results`): verdict card, Chart.js charts, visual-analysis heatmap, timeline, voice spectrogram, AI insights | UI implemented, populated with hard-coded / randomly generated demo values |
-| API page (`/api`): sample `curl` request and JSON response | Documentation mock-up. The `api.truthlens.ai` endpoint shown does not exist |
-| About page | Static content |
-| 3D scenes (globe, neural "brain", holographic face, particle field) | Implemented with React Three Fiber + drei |
-| Smooth scrolling, custom cursor, scroll progress, tilt cards | Implemented (Lenis, Framer Motion, GSAP) |
+| AI image detection | [Detectra v3](https://huggingface.co/Vontra/detectra-v1) (MIT) runs on the device through ONNX Runtime Web |
+| Voice detection | [Voice Deepfake Guard Tiny](https://huggingface.co/Tamarillo/voice-deepfake-guard-tiny-en) (Apache-2.0). Only a high score counts |
+| Content Credentials | C2PA signatures are validated with the official `@contentauth/c2pa-web` library |
+| Forensics | Compression error, noise residual, 2D FFT, JPEG quality, face landmarks, spectrogram, frame timeline, SHA-256, visual hash |
+| Metadata | EXIF, XMP, IPTC and PNG text, including prompts that some AI generators leave behind |
+| Compare | Two images (slider, synced zoom, change map), two videos (matched frames) or two recordings |
+| Investigations | Cases with evidence, notes, tags, status, priority and an activity trail |
+| Reports | PDF, JSON and CSV. JSON and PDF can be sealed and checked at `/verify` |
+| News | GDELT (with a Hacker News fallback) and arXiv, always linked to the source |
+| Learn, model lab, dashboard | Lessons with quizzes, accuracy and stability tests on your own images, totals from your saved results |
 
-## How it works
+## How a result is decided
 
-```mermaid
-flowchart LR
-    U[User] --> L[Landing page]
-    L --> D[AnalysisDemo upload widget]
-    D -->|"timers simulate upload/processing"| V[Mock verdict]
-    V --> R["/results report page"]
-    R --> C[Chart.js and canvas visuals]
-    L --> A["/api docs mock-up"]
-    L --> B["/about"]
-```
+1. Evidence in the file comes first: a failed C2PA signature, a signed AI declaration, or metadata naming an AI generator.
+2. Otherwise the detectors decide. 85% or more is *potentially manipulated*, 30% or less is *no manipulation detected*, and everything else is *inconclusive*.
+3. A low score never clears a video or a voice recording, and pictures under 440 pixels are always inconclusive on score alone. Testing showed the detectors are not reliable there.
+4. Compression, noise and frequency maps never decide a result.
 
-Routing uses `react-router-dom` with lazily loaded pages (`/results`, `/api`, `/about`) wrapped in a shared `Layout` (navbar, footer, smooth scroll). Static copy and demo figures live in `src/lib/data.ts`. Vite splits Three.js, Chart.js, Framer Motion and the router into separate chunks (`vite.config.ts`).
+The rules live in `src/lib/forensics/verdict.ts` and are covered by tests.
 
-## Tech stack
+## Run it
 
-| Layer | Tools |
-| --- | --- |
-| Framework | React 18, TypeScript, Vite 5 |
-| Styling / UI | Tailwind CSS, shadcn/ui (Radix primitives), lucide-react |
-| Motion | Framer Motion, GSAP, Lenis |
-| 3D | Three.js, @react-three/fiber, @react-three/drei |
-| Charts | Chart.js + react-chartjs-2 |
-| Routing | react-router-dom 7 |
-| Tooling | ESLint (typescript-eslint), PostCSS |
-
-## Getting started
-
-Prerequisites: Node.js 18+ and npm.
+Node 20.19 or newer.
 
 ```bash
-git clone https://github.com/shreeyasriram10/deepfake-truthlens.git
-cd deepfake-truthlens
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5173, including the /api functions
+npm test           # unit, API and database policy tests
+npm run lint
+npm run build
 ```
 
-Other scripts from `package.json`:
+## Optional services
 
-```bash
-npm run build      # type-check (tsc -b) and production build to dist/
-npm run preview    # serve the production build
-npm run lint       # ESLint
-npm run typecheck  # tsc --noEmit
+Everything above works without configuration. Copy `.env.example` to `.env` to add more:
+
+| Variable | Turns on |
+| --- | --- |
+| `REPORT_SIGNING_SECRET` | Verification IDs on reports. Use `openssl rand -hex 32`. Changing it invalidates earlier IDs |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Accounts and cloud backup. Run `supabase/migrations` first |
+| `AI_GATEWAY_API_KEY`, `COPILOT_MODEL` | AI answers for signed-in people. Billed to your Vercel account |
+
+## Structure
+
+```
+api/                    Vercel functions: health, intel, reports, copilot
+supabase/migrations/    Tables, foreign keys and row level security
+src/lib/forensics/      The analysis engine
+src/lib/                Storage, reports, cloud backup, comparison
+src/pages/              One file per route
+tests/                  Vitest: engine, API, Postgres policies (PGlite)
+docs/VERIFICATION.md    What was tested, how, and what is missing
 ```
 
-No environment variables are needed.
+## Known limits
 
-## Project structure
+- Face swaps, lip-sync and small local edits are not detected.
+- Most AI-generated video and current voice clones are not recognised.
+- Detectors were checked on small samples only. See `docs/VERIFICATION.md`.
 
-```
-src/
-├── App.tsx               # routes
-├── components/
-│   ├── common/           # Aurora, Counter, GlowButton, TiltCard, cursor, scroll helpers
-│   ├── layout/           # Navbar, Footer, Layout, SmoothScroll
-│   ├── results/          # VerdictCard, ResultsCharts, VisualAnalysis, TimelineAnalysis, VoiceAnalysis, AIInsights
-│   ├── sections/         # Hero, Features, Stats, AnalysisDemo, CaseStudies, ThreeDShowcase, CTASection
-│   ├── three/            # HeroGlobe, NeuralBrain3D, HoloFace3D, ParticleField3D
-│   └── ui/               # shadcn/ui primitives
-├── hooks/use-toast.ts
-├── lib/                  # data.ts (demo content), utils.ts
-└── pages/                # LandingPage, ResultsPage, ApiPage, AboutPage
-```
+## Credits
 
-## Roadmap
-
-- Connect a real detection backend (for example, a Python/FastAPI service running an open-source image-forensics or face-swap classifier) and send the uploaded file to it
-- Replace demo statistics and case-study figures with real evaluation results, or label them clearly as illustrative
-- Generate the report page from the actual API response
-- Code-split the Three.js scenes further; the `three` chunk is about 1 MB minified
-- Remove unused dependencies (e.g. `@supabase/supabase-js` is installed but never imported)
-
-## Author
-
-Built by [Shreeya S](https://github.com/shreeyasriram10). The project was scaffolded from a Bolt.new Vite + shadcn template (see `.bolt/`).
-
-## License
-
-License: [MIT](LICENSE).
+Built by [Shreeya S](https://github.com/shreeyasriram10), with AI assistance. Sample images are credited in `public/samples/README.md`. MIT licence.

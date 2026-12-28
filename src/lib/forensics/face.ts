@@ -18,11 +18,11 @@ async function load() {
 }
 
 export interface FaceFind {
-  crops: ImageData[];
+  count: number;
   overlay: string | null;
 }
 
-/** Locate faces, return a padded square crop of each one and a drawing of the landmarks. */
+/** Locate faces and draw their landmarks. */
 export async function findFaces(preview: HTMLCanvasElement): Promise<FaceFind> {
   landmarker ??= load();
   let fl: FaceLandmarker;
@@ -33,7 +33,7 @@ export async function findFaces(preview: HTMLCanvasElement): Promise<FaceFind> {
     throw e;
   }
   const { faceLandmarks } = fl.detect(preview);
-  if (!faceLandmarks.length) return { crops: [], overlay: null };
+  if (!faceLandmarks.length) return { count: 0, overlay: null };
   const { width: w, height: h } = preview;
   const o = makeCanvas(w, h);
   o.ctx.drawImage(preview, 0, 0);
@@ -42,16 +42,12 @@ export async function findFaces(preview: HTMLCanvasElement): Promise<FaceFind> {
   o.ctx.fillStyle = '#00E5FF';
   o.ctx.strokeStyle = '#00E5FF';
   const dot = Math.max(1, w / 700);
-  const crops = faceLandmarks.map((pts) => {
+  faceLandmarks.forEach((pts) => {
     const xs = pts.map((p) => p.x * w);
     const ys = pts.map((p) => p.y * h);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     pts.forEach((p) => o.ctx.fillRect(p.x * w - dot / 2, p.y * h - dot / 2, dot, dot));
     o.ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
-    const side = Math.max(x1 - x0, y1 - y0) * 1.5;
-    const c = makeCanvas(224, 224);
-    c.ctx.drawImage(preview, (x0 + x1) / 2 - side / 2, (y0 + y1) / 2 - side / 2, side, side, 0, 0, 224, 224);
-    return c.ctx.getImageData(0, 0, 224, 224);
   });
-  return { crops, overlay: o.canvas.toDataURL('image/jpeg', 0.85) };
+  return { count: faceLandmarks.length, overlay: o.canvas.toDataURL('image/jpeg', 0.85) };
 }

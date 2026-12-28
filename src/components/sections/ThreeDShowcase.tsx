@@ -5,7 +5,7 @@ import { Brain, ScanFace, Network } from 'lucide-react';
 
 const panels = [
   { title: 'Neural Network', description: 'Detectors are layers of simple units. Training adjusts their connections until real and generated media separate.', scene: 'brain' as const, icon: Brain, accent: 'from-violet-400 to-fuchsia-500' },
-  { title: 'Face Landmarks', description: 'Face checks begin by placing 478 landmarks, then crop each face so that it can be scored on its own.', scene: 'face' as const, icon: ScanFace, accent: 'from-cyan-400 to-blue-500' },
+  { title: 'Face Landmarks', description: 'Finding a face means placing 478 landmarks on it, which shows where blending and lighting deserve a closer look.', scene: 'face' as const, icon: ScanFace, accent: 'from-cyan-400 to-blue-500' },
   { title: 'Pixel Noise', description: 'Every camera leaves faint random noise. Pasted or generated areas often do not match it.', scene: 'particles' as const, icon: Network, accent: 'from-emerald-400 to-cyan-500' },
 ];
 

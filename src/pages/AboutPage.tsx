@@ -5,7 +5,7 @@ import { THRESHOLDS } from '@/lib/forensics/verdict';
 
 const rules = [
   ['Potentially manipulated', `The file’s own signed or embedded data says it was generated or changed, or a detector scores ${THRESHOLDS.high * 100}% or higher and none contradicts it.`],
-  ['No manipulation detected by available checks', `Every detector that ran scores ${THRESHOLDS.low * 100}% or lower, and nothing in the file says otherwise. A low score from the voice detector never counts, because it misses current voice generators.`],
+  ['No manipulation detected by available checks', `Every detector that ran scores ${THRESHOLDS.low * 100}% or lower, and nothing in the file says otherwise. Only images can get this result: in testing, current voice generators and AI video scored low, so a low score on those never counts.`],
   ['Inconclusive', 'Detectors disagree, a score falls between the two thresholds, the picture is under 440 pixels on its short side, or no detector finished.'],
 ];
 
@@ -41,6 +41,8 @@ export function AboutPage() {
           </Panel>
           <Panel title="What TruthLens cannot do yet">
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+              <li>Detect face swaps. The open model tested for this scored real and AI faces about the same, so it was removed</li>
+              <li>Recognise most AI-generated video or current voice clones</li>
               <li>Check lip-sync, or follow a face from frame to frame in video</li>
               <li>Analyse a live camera or stream</li>
               <li>Point to the exact edited area with a trained model</li>

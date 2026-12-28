@@ -59,7 +59,8 @@ export function trustScore(a: Input): { score: number; factors: TrustFactor[] } 
 export function limitationsFor(kind: MediaKind, models: ModelResult[]): string[] {
   const out = ['Detectors make mistakes in both directions. A score is a model’s opinion, not the chance that the file is fake.'];
   if (kind === 'image') out.push('Resizing, screenshots and recompression weaken every check on this page.');
-  if (kind === 'video') out.push('Only sampled frames were checked, using an image detector. Lip-sync and face-swap tracking across frames are not implemented.');
+  if (kind === 'image') out.push('Face swaps and small local edits are not specifically detected. The detector looks for whole-image generation.');
+  if (kind === 'video') out.push('Only sampled frames were checked, using an image detector that misses AI-generated video. Lip-sync and face-swap tracking across frames are not implemented.');
   if (kind === 'audio') out.push('The voice detector was trained on English speech. Music, noise and other languages give unreliable scores.');
   if (kind !== 'audio') out.push('Compression, noise and frequency maps show where to look. They do not show that something was edited.');
   if (models.some((m) => m.status !== 'completed')) out.push('Some detectors did not run. Their status is listed with the results.');

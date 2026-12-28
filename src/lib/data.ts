@@ -10,9 +10,9 @@ export interface Feature {
 
 export const features: Feature[] = [
   { icon: ImageIcon, title: 'Image analysis', description: 'An open-source detector scores the whole picture for AI generation. Compression, noise and frequency maps show where to look closer.', to: '/analyze', accent: 'from-cyan-400 to-blue-500' },
-  { icon: ScanFace, title: 'Face checks', description: 'Every face is located, cropped and scored by a second detector trained on deepfaked portraits.', to: '/analyze', accent: 'from-amber-400 to-orange-500' },
-  { icon: Video, title: 'Video analysis', description: 'Up to 24 frames are sampled, measured and placed on a timeline, with detector scores for up to 8 of them.', to: '/analyze', accent: 'from-violet-400 to-fuchsia-500' },
-  { icon: AudioLines, title: 'Voice analysis', description: 'See a real waveform and spectrogram, find segments that stand out, and score English speech for voice synthesis.', to: '/analyze', accent: 'from-emerald-400 to-cyan-500' },
+  { icon: ScanFace, title: 'Face landmarks', description: 'Faces are located and mapped with 478 points, so you can inspect their edges closely. This locates faces; it does not detect swaps.', to: '/analyze', accent: 'from-amber-400 to-orange-500' },
+  { icon: Video, title: 'Video analysis', description: 'Up to 24 frames are sampled, measured and placed on a timeline, with detector scores for up to 8 of them. A low score never clears a video.', to: '/analyze', accent: 'from-violet-400 to-fuchsia-500' },
+  { icon: AudioLines, title: 'Voice analysis', description: 'See a real waveform and spectrogram, find segments that stand out, and catch older voice synthesizers. Current voice clones can slip through.', to: '/analyze', accent: 'from-emerald-400 to-cyan-500' },
   { icon: BadgeCheck, title: 'Content Credentials', description: 'C2PA signatures are validated with the official library, so a file that changed after signing is caught.', to: '/provenance', accent: 'from-cyan-400 to-teal-500' },
   { icon: FileSearch, title: 'Metadata inspector', description: 'Reads camera, editing and GPS fields, plus the prompts some AI generators leave inside the file.', to: '/analyze', accent: 'from-sky-400 to-indigo-500' },
   { icon: GitCompareArrows, title: 'Compare two files', description: 'Line up an original and a suspect copy, and see exactly which pixels, frames or fields changed.', to: '/compare', accent: 'from-pink-400 to-rose-500' },
