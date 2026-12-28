@@ -31,26 +31,14 @@
     --radius: 1rem;
   }
 
-  .light {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 199 95% 48%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 258 90% 66%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 199 95% 48%;
+  .contrast {
+    --muted-foreground: 210 40% 88%;
+    --border: 215 25% 45%;
+  }
+  .contrast .glass,
+  .contrast .glass-strong {
+    background: #0b1224;
+    border-color: rgba(203, 213, 225, 0.5);
   }
 }
 
@@ -59,13 +47,20 @@
     @apply border-border;
   }
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', system-ui, sans-serif;
     background-color: #050816;
     overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid #00e5ff;
+    outline-offset: 2px;
+  }
+  select option {
+    background: #0f172a;
   }
   ::selection {
     background-color: rgba(0, 229, 255, 0.3);
@@ -192,5 +187,23 @@
   .mask-fade-x {
     -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
   }
 }

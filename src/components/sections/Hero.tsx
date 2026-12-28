@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { Play, Github, Sparkles, ScanEye } from 'lucide-react';
-import { HeroGlobe } from '@/components/three/HeroGlobe';
+import { Github } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Scene } from '@/components/three/Scene';
 import { GlowButton } from '@/components/common/GlowButton';
 import { ScrollIndicator } from '@/components/common/ScrollIndicator';
 import { Aurora } from '@/components/common/Aurora';
@@ -10,7 +11,7 @@ export function Hero() {
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-ink-950 noise">
       {/* 3D globe background */}
       <div className="absolute inset-0 z-0 opacity-70">
-        <HeroGlobe />
+        <Scene name="globe" />
       </div>
 
       {/* Aurora overlay */}
@@ -26,25 +27,6 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-full border border-cyan-glow/30 bg-cyan-glow/5 px-4 py-1.5 backdrop-blur-sm"
-        >
-          <ScanEye className="h-3.5 w-3.5 text-cyan-neon" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyan-glow">Deepfake Intelligence Platform</span>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-glow to-violet-glow shadow-[0_0_40px_rgba(56,189,248,0.5)]"
-        >
-          <Sparkles className="h-8 w-8 text-white" />
-        </motion.div>
-
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -64,8 +46,8 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.35 }}
           className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
         >
-          Real-time AI powered multimedia authenticity platform capable of analyzing
-          images, videos, voice, and documents.
+          Check images, video and voices with open-source AI detectors, forensic measurements
+          and signed Content Credentials. Your files never leave your browser.
         </motion.p>
 
         <motion.div
@@ -75,10 +57,10 @@ export function Hero() {
           className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
           <GlowButton size="lg" asChild>
-            <a href="/#analyze">Start Analysis</a>
+            <Link to="/analyze">Analyze a file</Link>
           </GlowButton>
-          <GlowButton size="lg" variant="outline">
-            <Play className="h-4 w-4" /> Watch Demo
+          <GlowButton size="lg" variant="outline" asChild>
+            <Link to="/about">How it works</Link>
           </GlowButton>
           <a
             href="https://github.com/shreeyasriram10/deepfake-truthlens"

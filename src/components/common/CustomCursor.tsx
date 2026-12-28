@@ -1,42 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
+/** A soft ring that trails the pointer. It writes to the DOM directly, so moving the mouse never re-renders React. */
 export function CustomCursor() {
-  const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [hovering, setHovering] = useState(false);
-  const [enabled, setEnabled] = useState(true);
-
+  const ring = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    // Disable on touch devices
-    if (window.matchMedia('(pointer: coarse)').matches) {
-      setEnabled(false);
-      return;
-    }
-    function move(e: MouseEvent) {
-      setPos({ x: e.clientX, y: e.clientY });
-      const target = e.target as HTMLElement;
-      setHovering(!!target.closest('a, button, [data-cursor="hover"]'));
-    }
-    window.addEventListener('mousemove', move);
-    return () => window.removeEventListener('mousemove', move);
+    if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const move = (e: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const el = ring.current;
+        if (!el) return;
+        const over = !!(e.target as Element | null)?.closest?.('a, button, label, input, select, textarea, summary');
+        el.style.opacity = over ? '0.9' : '0.4';
+        el.style.transform = `translate(${e.clientX - 14}px, ${e.clientY - 14}px) scale(${over ? 1.4 : 1})`;
+      });
+    };
+    addEventListener('pointermove', move, { passive: true });
+    return () => {
+      removeEventListener('pointermove', move);
+      cancelAnimationFrame(frame);
+    };
   }, []);
-
-  if (!enabled) return null;
-
-  return (
-    <>
-      <div
-        className="pointer-events-none fixed z-[9999] h-2 w-2 rounded-full bg-cyan-neon mix-blend-screen transition-transform duration-100"
-        style={{ transform: `translate(${pos.x - 4}px, ${pos.y - 4}px)` }}
-      />
-      <div
-        className="pointer-events-none fixed z-[9998] rounded-full border border-cyan-glow/50 mix-blend-screen transition-all duration-200 ease-out"
-        style={{
-          transform: `translate(${pos.x - (hovering ? 20 : 12)}px, ${pos.y - (hovering ? 20 : 12)}px)`,
-          width: hovering ? 40 : 24,
-          height: hovering ? 40 : 24,
-          opacity: hovering ? 0.9 : 0.5,
-        }}
-      />
-    </>
-  );
+  return <div ref={ring} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[90] h-7 w-7 rounded-full border border-cyan-glow/60 opacity-0 transition-[transform,opacity] duration-150 ease-out" />;
 }

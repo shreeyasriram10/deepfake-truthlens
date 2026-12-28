@@ -1,22 +1,16 @@
-import { Hero } from '@/components/sections/Hero';
-import { Stats } from '@/components/sections/Stats';
-import { Features } from '@/components/sections/Features';
-import { AnalysisDemo } from '@/components/sections/AnalysisDemo';
-import { ThreeDShowcase } from '@/components/sections/ThreeDShowcase';
-import { CyberSection } from '@/components/sections/CyberSection';
-import { CaseStudies } from '@/components/sections/CaseStudies';
 import { CTASection } from '@/components/sections/CTASection';
+import { Features } from '@/components/sections/Features';
+import { Hero } from '@/components/sections/Hero';
+import { ThreeDShowcase } from '@/components/sections/ThreeDShowcase';
+import { TryIt } from '@/components/sections/TryIt';
 
 export function LandingPage() {
   return (
     <>
       <Hero />
-      <Stats />
+      <TryIt />
       <Features />
-      <AnalysisDemo />
       <ThreeDShowcase />
-      <CyberSection />
-      <CaseStudies />
       <CTASection />
     </>
   );

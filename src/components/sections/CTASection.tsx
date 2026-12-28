@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { ShieldCheck, Sparkles } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { GlowButton } from '@/components/common/GlowButton';
 import { Aurora } from '@/components/common/Aurora';
 
@@ -37,8 +38,7 @@ export function CTASection() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground"
         >
-          Join thousands of organizations using TruthLens AI to verify authenticity
-          and stop deepfakes before they spread.
+          No detector is right every time. TruthLens shows its evidence and its limits, so you can judge for yourself.
         </motion.p>
 
         <motion.div
@@ -49,10 +49,10 @@ export function CTASection() {
           className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
           <GlowButton size="lg" asChild>
-            <a href="/#analyze">Start Free Analysis</a>
+            <Link to="/analyze">Analyze a file</Link>
           </GlowButton>
-          <GlowButton size="lg" variant="outline">
-            <Sparkles className="h-4 w-4" /> Talk to Sales
+          <GlowButton size="lg" variant="outline" asChild>
+            <Link to="/learn">Learn to spot fakes</Link>
           </GlowButton>
         </motion.div>
       </div>

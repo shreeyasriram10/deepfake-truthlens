@@ -1,0 +1,2 @@
+- `signed-photo.jpg` and `tampered-photo.jpg` are the `C.jpg` and `XCA.jpg` test files from [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs) (MIT / Apache-2.0).
+- `earth-apollo17.jpg` is NASA's AS17-148-22727 (public domain), also taken from the c2pa-rs test files.

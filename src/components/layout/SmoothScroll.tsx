@@ -1,30 +1,12 @@
-import { useEffect } from 'react';
-import Lenis from '@studio-freight/lenis';
+import { useEffect, type ReactNode } from 'react';
+import Lenis from 'lenis';
 
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
+export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
-    // Respect reduced motion
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-    });
-
-    let frame = 0;
-    function raf(time: number) {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    }
-    frame = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
-    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Elements that scroll on their own opt out with data-lenis-prevent.
+    const lenis = new Lenis({ duration: 0.9, autoRaf: true });
+    return () => lenis.destroy();
   }, []);
-
   return <>{children}</>;
 }
